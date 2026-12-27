@@ -15,4 +15,7 @@ ZIP file and its checksum. A tag with a hyphen becomes a pre-release. If the sel
 **Signing:** the program is not signed, so Windows warns about it, and Smart App Control can block it. With a code signing certificate the place for `signtool` is in
 `tools/build_exe.py`, after PyInstaller and before the self-test.
 
+**The web page** <https://demircanisci29-hash.github.io/suffer-launcher/> is `docs/index.html` with the files of `docs/site/`. GitHub publishes the folder `docs` about a minute after every push to `main`.
+Its black hole uses the video, colours and light of the in-game menu (`docs/site/site.js`); after a change there, change it here as well.
+
 **Pictures and clips** of the README are in `docs/media/`. The clips are animated WebP files, because GitHub does not play videos of a repository inside a README.

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="tr" data-theme="purple">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suffer Launcher: kara delikli Minecraft launcher'ı</title>
+<meta name="description" content="Minecraft'ı kara delikle açan, sıvı cam arayüzlü Windows launcher'ı. Tanıtım videosu, klipler ve indirme.">
+<meta name="theme-color" content="#050509">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Suffer Launcher">
+<meta property="og:description" content="Minecraft'ı kara delikle açan, sıvı cam arayüzlü Windows launcher'ı.">
+<meta property="og:url" content="https://demircanisci29-hash.github.io/suffer-launcher/">
+<meta property="og:image" content="https://demircanisci29-hash.github.io/suffer-launcher/site/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/logo.png">
+<link rel="stylesheet" href="site/site.css">
+<script src="site/site.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#basla"><img src="media/logo.png" width="32" height="32" alt="">Suffer Launcher</a>
+    <nav aria-label="Sayfa">
+      <a href="#video">Video</a>
+      <a href="#oyun">Oyunun içi</a>
+      <a href="#launcher">Launcher</a>
+      <a class="keep" href="#indir">İndir</a>
+      <a class="keep" href="https://github.com/demircanisci29-hash/suffer-launcher">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="basla">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="wrap hero-text">
+      <h1>
+        <span class="unseen">Suffer Launcher</span>
+        <svg class="mark" viewBox="0 0 556 100" aria-hidden="true"><path d="M72.3 7H27.8A21.5 21.5 0 0 0 27.8 50H50.8A21.5 21.5 0 0 1 50.8 93H6.3"/><path transform="translate(101.2)" d="M7 0V63A30 30 0 0 0 37 93H41A30 30 0 0 0 71 63V0"/><path transform="translate(201.2)" d="M7 100V37A30 30 0 0 1 37 7H70M26 52H62"/><path transform="translate(294)" d="M7 100V37A30 30 0 0 1 37 7H70M26 52H62"/><path transform="translate(386.8)" d="M70 7H37A30 30 0 0 0 7 37V63A30 30 0 0 0 37 93H70M26 50H62"/><path transform="translate(479.5)" d="M7 100V37A30 30 0 0 1 37 7H50A22.5 22.5 0 0 1 50 52H26M46 52L71 100"/></svg>
+        <span class="sub" aria-hidden="true">LAUNCHER</span>
+      </h1>
+      <p class="lead">Minecraft'ı kara delikle açar. <span class="hint-mouse">Fareni oynat: imleçten çıkan ışıkları delik yutar.</span><span class="hint-touch">Ekrana dokun: çıkan ışıkları delik yutar.</span> Oyunun ana menüsünde de aynısı olur.</p>
+      <p class="actions"><a class="button main" href="https://github.com/demircanisci29-hash/suffer-launcher/releases">Windows için indir</a><a class="button" href="#video">Videoyu izle</a></p>
+      <fieldset class="colours" hidden>
+        <legend>Renk</legend>
+        <label><input type="radio" name="renk" value="purple" checked style="--dot:#a78bfa;--dot2:#4a34b2">Liquid Black Hole</label>
+        <label><input type="radio" name="renk" value="blue" style="--dot:#5fbcff;--dot2:#144eb0">Blueshift</label>
+        <label><input type="radio" name="renk" value="orange" style="--dot:#ff9f5c;--dot2:#9e301e">Redshift</label>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="part" id="video">
+    <div class="wrap">
+      <h2>Yüz saniyede hepsi</h2>
+      <p>Launcher'ın sayfaları, oyunun açılışı ve menüleri. Videonun sesi yok.</p>
+      <div class="glass player">
+        <video id="tour" controls playsinline preload="metadata" poster="site/poster.jpg" width="1920" height="1080">
+          <source src="media/tour.mp4" type="video/mp4">
+          Tarayıcın videoyu oynatamıyor. <a href="media/tour.mp4">Videoyu indir</a>.
+        </video>
+      </div>
+      <ol class="chapters" aria-label="Videonun bölümleri">
+        <li><button type="button" data-at="2.4"><span>0:02</span> Launcher</button></li>
+        <li><button type="button" data-at="19.4"><span>0:19</span> Yeni profil</button></li>
+        <li><button type="button" data-at="28.6"><span>0:28</span> Mod mağazası</button></li>
+        <li><button type="button" data-at="36.7"><span>0:36</span> Oyunu başlatma</button></li>
+        <li><button type="button" data-at="44.7"><span>0:44</span> Oyunun açılışı</button></li>
+        <li><button type="button" data-at="57.2"><span>0:57</span> Menüler</button></li>
+        <li><button type="button" data-at="66.3"><span>1:06</span> Dünyanın içi</button></li>
+        <li><button type="button" data-at="71.6"><span>1:11</span> Renkler</button></li>
+        <li><button type="button" data-at="75.5"><span>1:15</span> Dünya yedekleme</button></li>
+        <li><button type="button" data-at="87.1"><span>1:27</span> Temalar</button></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="part" id="oyun">
+    <div class="wrap">
+      <h2>Oyunun içinde de kara delik</h2>
+      <p>Oyunu launcher'dan başlatınca Minecraft'ın ana menüsü kara deliğe dönüşür. Fareden çıkan ışıklar deliğe yaklaştıkça hızlanır, ipliğe dönüşür ve içine düşer. Düğmeler Minecraft'ın kendi düğmeleridir; başka modların ekledikleri de çalışmaya devam eder.</p>
+      <div class="pair">
+        <figure class="glass"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/game-menus-still.webp"><img src="media/game-menus.webp" width="760" height="428" loading="lazy" decoding="async" alt="Ayarlar, görüntü ayarları ve dünya kurma ekranı cam düğmelerle"></picture><figcaption>Ayarlar ve dünya kurma ekranları da aynı görünümde.</figcaption></figure>
+        <figure class="glass"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/game-world-still.webp"><img src="media/game-world.webp" width="760" height="428" loading="lazy" decoding="async" alt="Karlı bir dünyada açılan duraklatma menüsü"></picture><figcaption>Dünyanın içinde menü, oyunun üstünde cam gibi durur.</figcaption></figure>
+      </div>
+      <ul class="facts">
+        <li><strong>Gerekenler:</strong> Fabric ile Minecraft 26.3 ya da 1.21.11. Başka mod gerekmez.</li>
+        <li><strong>Mods klasörün değişmez.</strong> Menü ayarlardan tek anahtarla kapanır.</li>
+        <li><strong>Renkler</strong> launcher temasından gelir: mor, mavi ya da turuncu.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="part" id="launcher">
+    <div class="wrap">
+      <h2>Launcher'ın kendisi</h2>
+      <article class="feature">
+        <div>
+          <h3>Tek düğmeyle başlat</h3>
+          <p>Doğru Java sürümünü bulur ya da indirir, Minecraft'ı ve yükleyiciyi kurar, dosyaları doğrular ve oyunu açar. Oyun çökerse nedenini okunabilir bir raporla gösterir.</p>
+        </div>
+        <div class="glass"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/page-home.webp"><img src="media/launcher-launch.webp" width="900" height="552" loading="lazy" decoding="async" alt="Launch düğmesine basılıyor, hazırlık ilerliyor ve Minecraft çalışıyor"></picture></div>
+      </article>
+      <article class="feature">
+        <div>
+          <h3>Her oyun için ayrı profil</h3>
+          <p>Her profilin kendi modları, dünyaları ve ayarları var. Vanilla, Fabric, Forge, NeoForge ve Quilt seçilebilir. Sürüm değişince modlar da o sürümün setine geçer.</p>
+        </div>
+        <div class="glass"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/page-instances.webp"><img src="media/launcher-new-instance.webp" width="900" height="552" loading="lazy" decoding="async" alt="Yeni profil penceresinde ad, sürüm, yükleyici ve bellek seçiliyor"></picture></div>
+      </article>
+      <article class="feature">
+        <div>
+          <h3>Mod mağazası</h3>
+          <p>Modrinth'te arar, profiline uyan modları gösterir ve gereken diğer modlarla birlikte kurar. Güncellemeleri bulur, uyumsuzlukları bildirir.</p>
+        </div>
+        <div class="glass"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/page-store.webp"><img src="media/launcher-store.webp" width="900" height="552" loading="lazy" decoding="async" alt="Mod mağazasında arama yapılıyor ve bir modun ayrıntıları açılıyor"></picture></div>
+      </article>
+      <article class="feature">
+        <div>
+          <h3>Dünyaların güvende</h3>
+          <p>Dünyaları tek tıkla yedekler ve geri yükler. Geri yüklerken o anki dünyayı silmez, kenara ayırır. Ekran görüntülerin de aynı yerde.</p>
+        </div>
+        <div class="glass"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/page-worlds.webp"><img src="media/launcher-worlds.webp" width="900" height="552" loading="lazy" decoding="async" alt="Bir dünya yedekleniyor, ardından ekran görüntülerine bakılıyor"></picture></div>
+      </article>
+      <article class="feature">
+        <div>
+          <h3>Üç tema, kendi videon</h3>
+          <p>Temayı ve camın parlaklığını seç, istersen arka plana kendi videolarını koy. Oyun çalışırken arka plan videosu durur.</p>
+        </div>
+        <div class="glass"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/page-settings-appearance.webp"><img src="media/launcher-themes.webp" width="900" height="552" loading="lazy" decoding="async" alt="Ayarlarda temalar arasında geçiş yapılıyor"></picture></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="part" id="indir">
+    <div class="wrap">
+      <h2>İndir ve oyna</h2>
+      <ol class="steps">
+        <li>Sürümler sayfasından <code>Suffer-Launcher-…-win64.zip</code> dosyasını indir ve bir klasöre çıkar.</li>
+        <li>Klasördeki <strong>Suffer Launcher.exe</strong> dosyasını aç. Python ya da Java kurman gerekmez.</li>
+        <li><strong>New instance</strong> ile bir profil oluştur. Kara delik menüsü için Fabric ile 26.3 ya da 1.21.11 seç.</li>
+        <li><strong>Launch</strong> düğmesine bas. İlk açılışta oyun dosyaları iner.</li>
+      </ol>
+      <p class="actions"><a class="button main" href="https://github.com/demircanisci29-hash/suffer-launcher/releases">Windows için indir</a><a class="button" href="https://github.com/demircanisci29-hash/suffer-launcher">Kaynak kodu</a></p>
+      <div class="glass note">
+        <p><strong>Windows uyarı verirse:</strong> Program dijital olarak imzalı değil, bu yüzden Windows onu tanımaz. SmartScreen penceresinde <em>Ek bilgi → Yine de çalıştır</em> seçeneği vardır. Akıllı Uygulama Denetimi açıksa Windows programı tamamen engelleyebilir; o zaman launcher'ı <a href="https://github.com/demircanisci29-hash/suffer-launcher#kaynak-koddan-çalıştırma">kaynak koddan çalıştır</a>.</p>
+        <p>Exe, herkese açık koddan GitHub'ın kendi bilgisayarında derlenir. Bu bir geliştirme sürümüdür; Windows 11'de, Vanilla ve Fabric ile denendi.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://github.com/demircanisci29-hash/suffer-launcher">GitHub</a> · <a href="https://github.com/demircanisci29-hash/suffer-launcher/blob/main/docs/INGAME_MENU.md">Oyun içi menü nasıl çalışıyor</a> · <a href="https://github.com/demircanisci29-hash/suffer-launcher/issues">Hata bildir</a></p>
+    <p>Suffer Launcher resmî bir Minecraft ürünü değildir. Mojang ya da Microsoft tarafından onaylanmamıştır ve onlarla bağlantılı değildir. Oynamak için bir Minecraft lisansın olmalı.</p>
+  </div>
+</footer>
+</body>
+</html>

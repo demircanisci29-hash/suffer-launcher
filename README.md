@@ -7,7 +7,7 @@
 **Kara delik temalı, sıvı cam arayüzlü Minecraft launcher'ı.**<br>
 Aynı kara delik oyunun içinde de var: Minecraft'ın ana menüsü olur ve farenden çıkan ışıkları yutar.
 
-[**⬇ Windows için indir**](https://github.com/demircanisci29-hash/suffer-launcher/releases) &nbsp;·&nbsp; [Oyunun içi](#oyunun-içinde) &nbsp;·&nbsp; [Launcher](#launcher) &nbsp;·&nbsp; [Kurulum](#indirme-ve-kurulum) &nbsp;·&nbsp; [Kaynak koddan çalıştırma](#kaynak-koddan-çalıştırma)
+[**⬇ Windows için indir**](https://github.com/demircanisci29-hash/suffer-launcher/releases) &nbsp;·&nbsp; [**Web sayfası**](https://demircanisci29-hash.github.io/suffer-launcher/) &nbsp;·&nbsp; [Oyunun içi](#oyunun-içinde) &nbsp;·&nbsp; [Launcher](#launcher) &nbsp;·&nbsp; [Kurulum](#indirme-ve-kurulum) &nbsp;·&nbsp; [Kaynak koddan çalıştırma](#kaynak-koddan-çalıştırma)
 
 <img src="docs/media/game-opening.webp" width="800" alt="Minecraft açılırken kara delik beliriyor, düğmeler yerine kayıyor, fareden çıkan ışıklar deliğe doğru kıvrılıp yutuluyor">
 
@@ -18,7 +18,7 @@ Aynı kara delik oyunun içinde de var: Minecraft'ın ana menüsü olur ve faren
 > **English:** Suffer Launcher is a Windows Minecraft launcher with a liquid glass interface and a black hole video background. For Fabric 26.3 and 1.21.11 it also turns
 > the menus of Minecraft itself into the black hole: light leaves your mouse pointer and is swallowed. The interface is in English, this page is in Turkish.
 
-**▶ Hepsi bir arada:** [tanıtım videosunu indir](https://github.com/demircanisci29-hash/suffer-launcher/raw/main/docs/media/tour.mp4) (1 dk 41 sn, 1080p, 26 MB, sessiz)
+**▶ Hepsi bir arada:** [tanıtım videosunu izle](https://demircanisci29-hash.github.io/suffer-launcher/#video) (1 dk 41 sn, 1080p, sessiz)
 
 ---
 
