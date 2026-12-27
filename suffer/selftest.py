@@ -11,7 +11,7 @@ import traceback
 from pathlib import Path
 
 import requests
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 
 from . import __version__
 from .core import ingame
@@ -58,11 +58,22 @@ def run(app, win, args: list[str]) -> int:
         check("secrets cannot be stored", win.ctx.secret_store.get("self-test") == "x")
         win.ctx.secret_store.delete("self-test")
         if "launch" in args[1:]:
-            done: list = []
+            done, dialogs = [], []
+
+            def close_dialog() -> None:                                 # nobody is there to close "Minecraft crashed"
+                w = app.activeModalWidget()
+                if w is not None:
+                    dialogs.append(w.windowTitle())
+                    w.close()
+
+            closer = QTimer(win)
+            closer.timeout.connect(close_dialog)
+            closer.start(500)
             win.ctx.launchDone.connect(lambda _id, ok, message: done.append((ok, message)))
             win.ctx.launch_selected()
             check("the game did not finish", wait(100, lambda: bool(done)))
-            out["launch"], out["log"] = done, list(win.ctx.logs)[-15:]
+            closer.stop()
+            out["launch"], out["dialogs"], out["log"] = done, dialogs, list(win.ctx.logs)[-15:]
             check("the game was not started", done and done[0][0])
     except Exception:  # noqa: BLE001
         out["problems"].append(traceback.format_exc())

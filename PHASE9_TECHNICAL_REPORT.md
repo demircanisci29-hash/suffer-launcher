@@ -89,10 +89,10 @@ If an installed file is in use (Windows locks the jars of a running game), the u
 | | |
 |---|---|
 | Phase 8 suite | 261 tests and `test_core.py`, a script that checks itself when it is imported; unchanged files |
-| New | 219 tests: design 17, components 38, background 36, window and pages 50, settings 7, cloud page 4 (against the real local cloud server), GPU 5, mod updates 29, in-game menu 29, Windows program 4 |
-| Result | 480 tests: 456 passed, 20 failed, 4 skipped. All 219 new tests pass |
+| New | 221 tests: design 17, components 38, background 36, window and pages 50, settings 7, cloud page 4 (against the real local cloud server), GPU 5, mod updates 29, in-game menu 29, Windows program 6 |
+| Result | 482 tests: 458 passed, 20 failed, 4 skipped. All 221 new tests pass |
 
-`python -m unittest discover -s tests -p "test_*.py"` needs about 3 minutes here and ends with `Ran 480 tests`, `failures=3, errors=17, skipped=9`:
+`python -m unittest discover -s tests -p "test_*.py"` needs about 3 minutes here and ends with `Ran 482 tests`, `failures=3, errors=17, skipped=9`:
 these are the 20 failures explained below, the 4 skipped tests and the 5 GPU tests, which only run on request.
 
 The 4 skipped tests are marked in the project itself as not for Windows (they need POSIX shell scripts).
@@ -131,6 +131,9 @@ A complete launch was run through the new Launch button with the real engine: fa
 `tools/build_exe.py` makes the Windows program with PyInstaller (`packaging/suffer-launcher.spec`): a folder with "Suffer Launcher.exe", about 150 MB, packed as a ZIP file. Afterwards it starts
 the program with an empty user folder and `--self-test` (`suffer/selftest.py`): every page is shown, the video must play, encryption, certificates and the files for the in-game menu must be there.
 GitHub does the same on a clean Windows computer for every version tag (`.github/workflows/windows.yml`) and adds the result to the release.
+
+The published program 0.4.0-dev was also unpacked and started once on such a computer, with an empty user folder and an instance with Fabric 26.3: in 30 seconds it downloaded Mojang's Java 25,
+Minecraft and Fabric (750 MB) and started the game, which loaded the in-game menu. That computer has no graphics card, so the game could not open its window there.
 
 * Only files of Python and its packages are packed. Without that rule PyInstaller also took DLLs of unrelated programs that were in the `PATH` of the build computer.
 * Of Qt's QML modules only `QtQuick` and `QtMultimedia` are packed (`packaging/hooks`); taking all of them would also pack Qt WebEngine, whose main file alone has 200 MB.

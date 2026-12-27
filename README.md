@@ -170,7 +170,7 @@ tests/                    otomatik testler
 ## Durum
 
 Bu bir **geliştirme sürümü** (0.4.0-dev). Günlük kullanımda Windows 11, Vanilla ve Fabric denendi. Henüz gerçek koşullarda denenmeyenler: Microsoft girişi (onaylı bir uygulama kimliği
-ister), CurseForge, Forge/NeoForge/Quilt kurulumu, Windows 10. Linux ve macOS denenmedi. 480 otomatik testin 456'sı Windows'ta geçiyor; 20'si Linux'a göre yazıldığı için başarısız,
+ister), CurseForge, Forge/NeoForge/Quilt kurulumu, Windows 10. Linux ve macOS denenmedi. 482 otomatik testin 458'i Windows'ta geçiyor; 20'si Linux'a göre yazıldığı için başarısız,
 4'ü bu yüzden atlanıyor ([ayrıntılar](PHASE9_TECHNICAL_REPORT.md#5-tests)).
 
 ## Lisanslar

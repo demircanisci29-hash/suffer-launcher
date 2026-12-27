@@ -21,14 +21,21 @@ class RecipeTests(unittest.TestCase):
 
 
 class SelfTestTests(GuiTest):
-    def run_it(self) -> tuple[int, dict]:
-        w = self.keep(MainWindow(make_context(self.tmp, 1, background="video"))); w.ctx._providers = {}; report = self.tmp / "report.json"; code = selftest.run(app(), w, [str(report)]); return code, json.loads(report.read_text(encoding="utf-8"))
+    def run_it(self, *more, launch=None) -> tuple[int, dict]:
+        w = self.keep(MainWindow(make_context(self.tmp, 1, background="video"))); w.ctx._providers = {}; report = self.tmp / "report.json"
+        with mock.patch.object(w.ctx, "launch_selected", side_effect=lambda: launch(w.ctx)): code = selftest.run(app(), w, [str(report), *more])
+        return code, json.loads(report.read_text(encoding="utf-8"))
 
     def test_passes_and_leaves_a_report_with_a_picture(self):
         code, out = self.run_it(); self.assertEqual((code, out["problems"], out["version"], out["ingame"]), (0, [], __version__, ["26.3", "1.21.11"])); self.assertGreater(QImage(str(self.tmp / "report.png")).width(), 900)
 
     def test_a_missing_part_is_reported(self):
         with mock.patch.object(selftest.ingame, "versions", return_value=[]): code, out = self.run_it(); self.assertEqual((code, out["problems"]), (1, ["the menu for Minecraft is missing"]))
+
+    def test_a_failed_launch_does_not_wait_for_somebody_to_close_the_dialog(self):
+        code, out = self.run_it("launch", launch=lambda ctx: ctx.launchDone.emit("x", False, "Java is missing")); self.assertEqual((code, out["problems"], out["launch"], len(out["dialogs"])), (1, ["the game was not started"], [[False, "Java is missing"]], 1))
+
+    def test_a_finished_game_is_a_success(self): code, out = self.run_it("launch", launch=lambda ctx: ctx.launchDone.emit("x", True, "")); self.assertEqual((code, out["problems"], out["dialogs"]), (0, [], []))
 
 
 if __name__ == "__main__":

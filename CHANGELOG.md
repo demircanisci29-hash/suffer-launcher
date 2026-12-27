@@ -11,7 +11,7 @@
 - Live game console (Logs window), readable crash analysis (crash reports, hs_err, common causes), Cancel / Stop game.
 - Secret-redacting logging (rotating file in ~/.suffer_launcher/logs); path-traversal and zip-slip protection.
 - Settings: Java selection, minimum RAM, JVM arguments, download speed limit, log level.
-- 261 automated tests (stdlib `unittest`; 219 more since phase 9), including end-to-end runs against a local fixture server with a real JVM.
+- 261 automated tests (stdlib `unittest`; 221 more since phase 9), including end-to-end runs against a local fixture server with a real JVM.
 - Per-version mod sets: separate `mods` and `dependencies` folders for every Minecraft version + loader; automatic switching on
   *Change version…* and before launch (no manual moving). Dependencies can be marked per mod.
 - Accounts (phase 4): Microsoft device-code sign-in (Xbox Live → XSTS → Minecraft Services), multiple accounts, silent token refresh with
