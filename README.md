@@ -18,7 +18,7 @@ Aynı kara delik oyunun içinde de var: Minecraft'ın ana menüsü olur ve faren
 > **English:** Suffer Launcher is a Windows Minecraft launcher with a liquid glass interface and a black hole video background. For Fabric 26.3 and 1.21.11 it also turns
 > the menus of Minecraft itself into the black hole: light leaves your mouse pointer and is swallowed. The interface is in English, this page is in Turkish.
 
-**▶ Hepsi bir arada:** [tanıtım videosu](docs/media/tour.mp4) (1080p, sessiz)
+**▶ Hepsi bir arada:** [tanıtım videosunu indir](https://github.com/demircanisci29-hash/suffer-launcher/raw/main/docs/media/tour.mp4) (1 dk 41 sn, 1080p, 26 MB, sessiz)
 
 ---
 
