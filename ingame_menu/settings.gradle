@@ -1,0 +1,14 @@
+pluginManagement {
+    repositories {
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'suffer-menu'
+// one project for every supported Minecraft version; the shared code is in src/common
+for (v in ['mc1.21.11', 'mc26.3']) {
+    include v
+    project(":$v").projectDir = file("src/$v")
+}

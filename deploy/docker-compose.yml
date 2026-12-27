@@ -1,0 +1,14 @@
+# Untested template. The proxy terminates TLS; the app is NOT published on the host (trust_proxy relies on that).
+services:
+  suffer-cloud:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    env_file: cloud.env.example
+    volumes: [ "cloud-data:/data" ]
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    ports: [ "80:80", "443:443" ]
+    volumes: [ "./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy-data:/data" ]
+    depends_on: [ suffer-cloud ]
+    restart: unless-stopped
+volumes: { cloud-data: {}, caddy-data: {} }

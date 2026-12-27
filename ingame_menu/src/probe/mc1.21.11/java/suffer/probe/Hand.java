@@ -1,0 +1,44 @@
+package suffer.probe;
+
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.platform.InputConstants;
+import java.util.function.LongSupplier;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonInfo;
+import net.minecraft.util.Util;
+import suffer.probe.mixin.MouseAccess;
+
+/** The probe's hand on the mouse and its eye on the screen; differs between Minecraft versions. */
+final class Hand {
+    private Hand() {}
+
+    static Screen screen(Minecraft mc) {
+        return mc.screen;
+    }
+
+    static boolean free(Minecraft mc) {
+        return mc.getOverlay() == null;
+    }
+
+    static RenderTarget picture(Minecraft mc) {
+        return mc.getMainRenderTarget();
+    }
+
+    static void move(Minecraft mc, double x, double y) {
+        ((MouseAccess) mc.mouseHandler).probe$move(mc.getWindow().handle(), x, y);
+    }
+
+    /** The game's own clock, so that a film shows even movements no matter how long the pictures take. */
+    static void clock(LongSupplier nanos) {
+        Util.timeSource = nanos::getAsLong;
+    }
+
+    static void hud(Minecraft mc, boolean on) {
+        mc.options.hideGui = !on;
+    }
+
+    static void button(Minecraft mc, int action) {
+        ((MouseAccess) mc.mouseHandler).probe$button(mc.getWindow().handle(), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0), action);
+    }
+}

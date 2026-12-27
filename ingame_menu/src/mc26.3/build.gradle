@@ -1,0 +1,20 @@
+// Minecraft 26.3 is not obfuscated: the files the launcher has already downloaded are enough. Start a Fabric 26.3 instance once, or
+// say where they are with -PgameDir=<the launcher's minecraft folder>.
+import groovy.json.JsonSlurper
+
+def game = file(findProperty('gameDir') ?: "${System.getProperty('user.home')}/.suffer_launcher/minecraft")
+def about = file("$game/versions/26.3/26.3.json")
+
+dependencies {
+    if (about.exists()) {
+        compileOnly files("$game/versions/26.3/26.3.jar")
+        compileOnly files(new JsonSlurper().parse(about).libraries.findAll { !it.name.contains('natives') }.collect { "$game/libraries/${it.downloads.artifact.path}" })
+        compileOnly fileTree("$game/libraries/net/fabricmc") { include 'fabric-loader/0.20.1/*.jar', 'sponge-mixin/**/*.jar' }
+        compileOnly fileTree("$game/libraries/org/ow2/asm") { include 'asm/**/*.jar', 'asm-tree/**/*.jar' }
+    }
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.compilerArgs += ['-proc:none']
+    doFirst { if (!about.exists()) throw new GradleException("Minecraft 26.3 was not found in $game") }
+}

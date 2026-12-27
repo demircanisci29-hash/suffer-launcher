@@ -1,0 +1,4 @@
+# The versions the Windows program is built and tested with (tools/build_exe.py)
+PySide6==6.12.0
+requests==2.34.2
+pyinstaller==6.10.0

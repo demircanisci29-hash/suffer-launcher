@@ -1,0 +1,47 @@
+# Builds "Suffer Launcher.exe" from this source code on a clean Windows computer of GitHub, tests it, and adds it to the release of the tag.
+name: Windows program
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install the tools
+        run: python -m pip install -r packaging/requirements-build.txt
+      - name: Build, test and pack
+        run: python tools/build_exe.py
+      - name: Keep the program and the picture of its self-test
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: |
+            build/*.png
+            dist/*.zip
+            dist/SHA256SUMS.txt
+      - name: Add the program to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -ne 0) {
+            $more = if ($tag.Contains('-')) { @('--prerelease') } else { @() }
+            gh release create $tag --verify-tag --title "Suffer Launcher $($tag.TrimStart('v'))" --notes-file docs/RELEASE_NOTES.md @more
+          }
+          gh release upload $tag (Get-Item dist/*.zip).FullName dist/SHA256SUMS.txt --clobber

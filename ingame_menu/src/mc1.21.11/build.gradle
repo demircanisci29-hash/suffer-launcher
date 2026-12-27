@@ -1,0 +1,13 @@
+// Minecraft 1.21.11 is obfuscated: Fabric Loom translates between Mojang's names and the ones used at run time.
+plugins { id 'net.fabricmc.fabric-loom-remap' version '1.19-SNAPSHOT' }
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.20.1'
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+tasks.register('remapProbeJar', net.fabricmc.loom.task.RemapJarTask) {
+    inputFile = tasks.named('probeJar').flatMap { it.archiveFile }
+    archiveBaseName = 'probe-remapped'
+}

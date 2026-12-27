@@ -1,0 +1,18 @@
+# /etc/systemd/system/suffer-cloud.service  (untested template)
+[Unit]
+Description=Suffer Cloud
+After=network.target
+
+[Service]
+User=suffer
+EnvironmentFile=/etc/suffer-cloud.env
+WorkingDirectory=/opt/suffer-launcher
+ExecStart=/opt/suffer-launcher/venv/bin/gunicorn -w 1 --threads 8 --timeout 300 -b 127.0.0.1:8787 "suffer_cloud.app:create_app()"
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/suffer-cloud
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

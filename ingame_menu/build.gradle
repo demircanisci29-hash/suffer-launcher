@@ -1,0 +1,48 @@
+// The in-game menu of the Suffer Launcher. `gradlew` builds one jar for every Minecraft version and puts it into ../assets/ingame,
+// from where the launcher hands it to the game. Needs Java 25. See docs/INGAME_MENU.md.
+defaultTasks 'install'
+
+subprojects {
+    apply plugin: 'java'
+    version = '1.0.0'
+    group = 'suffer'
+    layout.buildDirectory = rootProject.layout.buildDirectory.dir(name)
+    sourceSets {
+        main {
+            java.srcDirs = [rootProject.file('src/common/java'), file('java')]
+            resources.srcDirs = [rootProject.file('src/common/resources'), file('resources')]
+        }
+        probe {                                                          // plays a test script in the real game; never shipped
+            java.srcDirs = [rootProject.file('src/probe/common/java'), rootProject.file("src/probe/${project.name}/java")]
+            resources.srcDirs = [rootProject.file('src/probe/common/resources'), rootProject.file("src/probe/${project.name}/resources")]
+            compileClasspath += main.output + main.compileClasspath
+        }
+    }
+    tasks.register('probeJar', Jar) {
+        from sourceSets.probe.output
+        archiveBaseName = 'probe'
+    }
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+    processResources {
+        inputs.property 'version', project.version
+        filesMatching('fabric.mod.json') { expand 'version': project.version }
+    }
+    tasks.withType(AbstractArchiveTask).configureEach {
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+    }
+}
+
+tasks.register('install', Copy) {
+    description = 'Builds the jars and copies them to the launcher.'
+    from(project(':mc1.21.11').tasks.named('remapJar')) { rename { 'suffer-menu-1.21.11.jar' } }
+    from(project(':mc26.3').tasks.named('jar')) { rename { 'suffer-menu-26.3.jar' } }
+    into file('../assets/ingame')
+}
+tasks.register('probe', Copy) {
+    description = 'Builds the test tool into build/probe.'
+    from(project(':mc1.21.11').tasks.named('remapProbeJar')) { rename { 'suffer-probe-1.21.11.jar' } }
+    from(project(':mc26.3').tasks.named('probeJar')) { rename { 'suffer-probe-26.3.jar' } }
+    into layout.buildDirectory.dir('probe')
+}
+evaluationDependsOnChildren()

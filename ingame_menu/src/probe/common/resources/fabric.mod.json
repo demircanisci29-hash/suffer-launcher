@@ -1,0 +1,2 @@
+{ "schemaVersion": 1, "id": "suffer_probe", "version": "1.0.0", "name": "Suffer Menu test probe", "environment": "client",
+  "entrypoints": { "client": ["suffer.probe.Probe"] }, "mixins": ["suffer_probe.mixins.json"] }

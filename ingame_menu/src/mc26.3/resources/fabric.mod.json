@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "suffer_menu",
+  "version": "${version}",
+  "name": "Suffer Menu",
+  "description": "The Liquid Black Hole menu of the Suffer Launcher: a black hole video behind every menu, light that leaves the mouse pointer and is swallowed by the hole, liquid glass buttons.",
+  "authors": [
+    "Suffer Launcher"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "suffer.menu.SufferMenu"
+    ]
+  },
+  "mixins": [
+    "suffer_menu.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  }
+}

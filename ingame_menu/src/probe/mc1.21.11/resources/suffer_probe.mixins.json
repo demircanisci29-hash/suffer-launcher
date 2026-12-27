@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "suffer.probe.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "WindowMixin",
+    "TickMixin",
+    "MouseAccess"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

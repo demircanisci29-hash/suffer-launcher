@@ -1,0 +1,80 @@
+# The black hole menu inside Minecraft
+
+When the game opens, its title screen is the black hole of the launcher: a video behind the menu, light that leaves the mouse pointer and is
+swallowed by the hole, glass buttons, a word mark and a short opening. The other menus (options, worlds, servers, creating a world, the pause menu)
+use the same glass, and the video wherever Minecraft shows its panorama.
+
+**Needs:** a Fabric instance with Minecraft **26.3** or **1.21.11**. Vanilla cannot load it, because Minecraft without a mod loader cannot be changed. Forge, NeoForge,
+Quilt and other versions start as before. No other mod is needed, not even Fabric API.
+
+**Switch:** Settings → Appearance → *Black hole menu in Minecraft* (on by default, valid from the next launch). **Colours** follow the launcher theme: Liquid Black Hole is purple,
+Blueshift blue, Redshift orange.
+
+## What stays Minecraft's
+The mod only draws. The title screen is still Minecraft's own (`SufferTitleScreen` extends `TitleScreen`), so its buttons, those of other mods, tooltips, keyboard, narrator and the
+credits behind the copyright line work as always. All other menus keep their content; only the pictures of buttons, sliders and text fields are replaced.
+Minecraft's own setting for the blur behind menus still applies.
+
+If anything goes wrong while drawing (driver, another mod, a missing file), the error is written to the game log and Minecraft's own menu takes over until the next start.
+If the game does crash with the menu involved, the launcher's crash report says how to switch it off.
+
+## How it gets into the game
+`suffer/core/ingame.py` adds start arguments when `AppContext.launch_config` prepares a launch. Nothing is copied into the instance, and the mods folder is not changed:
+
+| Argument | Meaning |
+|---|---|
+| `-Dfabric.addMods=<assets/ingame/suffer-menu-….jar>` | Fabric loads one more mod. Files that the player adds the same way are kept in the list. Left out if a `suffer-menu*.jar` is already in the mods folder |
+| `-Dsuffer.menu.video=<assets/ingame/blackhole.sfv>` | the video; without it the still image inside the mod is shown |
+| `-Dsuffer.menu.theme=<theme id>` | the colours |
+
+`launch_cli.py` is a tool for finding errors and starts the game without the menu.
+
+## Files
+| | |
+|---|---|
+| `assets/ingame/` | what the launcher uses: one jar for every Minecraft version and the video |
+| `ingame_menu/src/common` | shared code, shaders, letters and icons |
+| `ingame_menu/src/mc1.21.11`, `src/mc26.3` | the thin layer that differs: drawing calls, shader set-up, mixins |
+| `ingame_menu/src/probe` | test tool, see below; not shipped in the jars |
+| `tools/make_menu_video.py`, `tools/make_menu_atlas.py` | make the video and the letters, icons and word mark |
+
+The letters come from Roboto (Apache License 2.0; `ingame_menu/art/LICENSE-Roboto.txt`, also inside the jars). The video is rendered by the tool, there is no third-party footage.
+
+**Video.** Minecraft has no video player, so the clip is stored as 240 grey JPEG images (1600 x 900, 20 per second, a loop of 12 s, 21 MB). A thread of its own unpacks them a little ahead
+and stops by itself in a world. The graphics card blends neighbouring images, so the movement is as smooth as the frame rate, and adds the colours.
+Every image also carries the place and size of the hole; that is where the light goes.
+
+## Building
+    cd ingame_menu
+    gradlew                 # both jars into ../assets/ingame
+
+Needs a JDK 25 and the internet the first time. Minecraft 26.3 is taken from the launcher's folder, so an instance with Fabric 26.3 must have been started once (`-PgameDir=…` for another place).
+`tests/test_ingame_menu.py` fails if the shaders or pictures in the jars are not those of the sources.
+
+**Another Minecraft version:** add a folder next to `src/mc26.3` with the same classes and name it in `settings.gradle` and in the `install` task. The launcher finds the new jar by its name
+(`suffer-menu-<version>.jar`). **Another theme:** the ids in `Theme.java` must be those of the launcher; a test compares them.
+
+## Checked in the real game
+Windows 11, RTX 3050 6 GB Laptop, 8 GB RAM, Fabric Loader 0.20.1, the jars of `assets/ingame` with the arguments made by the launcher:
+
+| | 26.3 | 1.21.11 |
+|---|---|---|
+| Title, options, creating a world, pause menu in a world | yes | yes |
+| With other mods | Sodium, Iris, Litematica, Litematica Printer, Controlify, Hotwire, MaLiLib, YACL, Fabric API | Mod Menu, ReplayMod, ClickCrystals, In-Game Account Switcher, Reimagined Intro, YACL, Cloth Config, Placeholder API, Fabric API |
+| OpenGL / Vulkan | yes / yes | yes / does not exist |
+| Reloading resource packs, return to Minecraft's own menu after an error | yes | yes |
+| Window | 1280 x 720, 1920 x 1080 | 854 x 480, 1280 x 720, 1920 x 1055 |
+
+At 1920 x 1080 (26.3, OpenGL) the title screen ran at 60 frames per second: median 16.7 ms, 99 % below 17.5 ms, longest 17.7 ms, the same as Minecraft's own title screen on this computer.
+It used 52 to 57 % of one processor core instead of 48 %, and up to 81 % while the mouse was moved quickly. 1.21.11 had the same frame times with 60 % of one core. These numbers describe one computer; no frame rate is promised for others.
+
+**Not checked:** other graphics cards and drivers, Linux and macOS, a screen reader, every mod that changes menus. A mod that replaces the title screen completely wins; then only the
+other menus have the new look.
+
+### The test tool
+`gradlew probe` builds `build/probe/suffer-probe-<version>.jar`. It plays a script in an invisible window and leaves pictures and measurements. Add these JVM arguments to an instance:
+
+    -Dfabric.addMods=C:/…/suffer-probe-26.3.jar "-Dsuffer.probe=title; wait 4; path .2 .9 .6 .3 1; shot title; press menu.options; wait 1; shot options; quit" -Dsuffer.probe.out=C:/pictures
+
+All steps are in `Probe.java`. `film name 60; …; cut` records a video of everything in between (needs ffmpeg: `-Dsuffer.probe.ffmpeg=path`). While it records, the game's clock moves on by one
+picture at a time, so the film is smooth on every computer. The clips in the README were made this way.

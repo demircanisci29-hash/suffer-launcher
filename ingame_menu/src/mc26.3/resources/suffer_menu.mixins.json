@@ -1,0 +1,16 @@
+{
+  "required": false,
+  "package": "suffer.menu.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "GuiGraphicsExtractorMixin",
+    "GuiMixin",
+    "MouseHandlerMixin",
+    "RenderSystemMixin",
+    "ScreenAccess",
+    "ScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

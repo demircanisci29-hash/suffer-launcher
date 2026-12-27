@@ -1,0 +1,1857 @@
+{
+  "source": "Suffer_Launcher_Bulut_İkon_Seti.png",
+  "source_size": [
+    1672,
+    941
+  ],
+  "count": 122,
+  "assets": [
+    {
+      "name": "grass-block-app-icon.png",
+      "path": "assets/icons/app/grass-block-app-icon.png",
+      "category": "icons/app",
+      "width": 132,
+      "height": 126,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        51,
+        54,
+        118,
+        112
+      ]
+    },
+    {
+      "name": "creeper-app-icon.png",
+      "path": "assets/icons/app/creeper-app-icon.png",
+      "category": "icons/app",
+      "width": 132,
+      "height": 126,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        188,
+        54,
+        118,
+        112
+      ]
+    },
+    {
+      "name": "enderman-app-icon.png",
+      "path": "assets/icons/app/enderman-app-icon.png",
+      "category": "icons/app",
+      "width": 132,
+      "height": 126,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        323,
+        54,
+        118,
+        112
+      ]
+    },
+    {
+      "name": "diamond-sword-app-icon.png",
+      "path": "assets/icons/app/diamond-sword-app-icon.png",
+      "category": "icons/app",
+      "width": 132,
+      "height": 125,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        457,
+        54,
+        118,
+        112
+      ]
+    },
+    {
+      "name": "diamond-pickaxe-app-icon.png",
+      "path": "assets/icons/app/diamond-pickaxe-app-icon.png",
+      "category": "icons/app",
+      "width": 132,
+      "height": 126,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        592,
+        54,
+        118,
+        112
+      ]
+    },
+    {
+      "name": "crafting-table-app-icon.png",
+      "path": "assets/icons/app/crafting-table-app-icon.png",
+      "category": "icons/app",
+      "width": 132,
+      "height": 126,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        728,
+        54,
+        118,
+        112
+      ]
+    },
+    {
+      "name": "home-icon.png",
+      "path": "assets/icons/navigation/home-icon.png",
+      "category": "icons/navigation",
+      "width": 134,
+      "height": 122,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        926,
+        57,
+        120,
+        108
+      ]
+    },
+    {
+      "name": "instances-icon.png",
+      "path": "assets/icons/navigation/instances-icon.png",
+      "category": "icons/navigation",
+      "width": 127,
+      "height": 122,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1053,
+        57,
+        114,
+        108
+      ]
+    },
+    {
+      "name": "mods-icon.png",
+      "path": "assets/icons/navigation/mods-icon.png",
+      "category": "icons/navigation",
+      "width": 126,
+      "height": 122,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1171,
+        57,
+        114,
+        108
+      ]
+    },
+    {
+      "name": "add-instance-icon.png",
+      "path": "assets/icons/navigation/add-instance-icon.png",
+      "category": "icons/navigation",
+      "width": 119,
+      "height": 122,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1288,
+        57,
+        114,
+        108
+      ]
+    },
+    {
+      "name": "settings-icon.png",
+      "path": "assets/icons/navigation/settings-icon.png",
+      "category": "icons/navigation",
+      "width": 124,
+      "height": 122,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1404,
+        57,
+        114,
+        108
+      ]
+    },
+    {
+      "name": "profile-icon.png",
+      "path": "assets/icons/navigation/profile-icon.png",
+      "category": "icons/navigation",
+      "width": 126,
+      "height": 122,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1521,
+        57,
+        114,
+        108
+      ]
+    },
+    {
+      "name": "side-menu-home-icon.png",
+      "path": "assets/icons/navigation/side-menu-home-icon.png",
+      "category": "icons/navigation",
+      "width": 98,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        47,
+        505,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "side-menu-instances-icon.png",
+      "path": "assets/icons/navigation/side-menu-instances-icon.png",
+      "category": "icons/navigation",
+      "width": 95,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        137,
+        505,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "side-menu-mods-icon.png",
+      "path": "assets/icons/navigation/side-menu-mods-icon.png",
+      "category": "icons/navigation",
+      "width": 98,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        224,
+        505,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "side-menu-library-icon.png",
+      "path": "assets/icons/navigation/side-menu-library-icon.png",
+      "category": "icons/navigation",
+      "width": 96,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        312,
+        505,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "side-menu-settings-icon.png",
+      "path": "assets/icons/navigation/side-menu-settings-icon.png",
+      "category": "icons/navigation",
+      "width": 97,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        400,
+        505,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "side-menu-profile-icon.png",
+      "path": "assets/icons/navigation/side-menu-profile-icon.png",
+      "category": "icons/navigation",
+      "width": 98,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        491,
+        505,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "side-menu-stats-icon.png",
+      "path": "assets/icons/navigation/side-menu-stats-icon.png",
+      "category": "icons/navigation",
+      "width": 98,
+      "height": 85,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        47,
+        586,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "side-menu-folder-icon.png",
+      "path": "assets/icons/navigation/side-menu-folder-icon.png",
+      "category": "icons/navigation",
+      "width": 95,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        137,
+        586,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "side-menu-download-icon.png",
+      "path": "assets/icons/navigation/side-menu-download-icon.png",
+      "category": "icons/navigation",
+      "width": 96,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        224,
+        586,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "side-menu-cloud-sync-icon.png",
+      "path": "assets/icons/navigation/side-menu-cloud-sync-icon.png",
+      "category": "icons/navigation",
+      "width": 97,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        312,
+        586,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "side-menu-link-icon.png",
+      "path": "assets/icons/navigation/side-menu-link-icon.png",
+      "category": "icons/navigation",
+      "width": 98,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        400,
+        586,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "side-menu-external-link-icon.png",
+      "path": "assets/icons/navigation/side-menu-external-link-icon.png",
+      "category": "icons/navigation",
+      "width": 98,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        491,
+        586,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "diamond-sword-icon.png",
+      "path": "assets/icons/minecraft/diamond-sword-icon.png",
+      "category": "icons/minecraft",
+      "width": 98,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        648,
+        508,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "diamond-pickaxe-icon.png",
+      "path": "assets/icons/minecraft/diamond-pickaxe-icon.png",
+      "category": "icons/minecraft",
+      "width": 98,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        741,
+        508,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "diamond-axe-icon.png",
+      "path": "assets/icons/minecraft/diamond-axe-icon.png",
+      "category": "icons/minecraft",
+      "width": 98,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        834,
+        508,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "diamond-shovel-icon.png",
+      "path": "assets/icons/minecraft/diamond-shovel-icon.png",
+      "category": "icons/minecraft",
+      "width": 98,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        925,
+        508,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "bow-icon.png",
+      "path": "assets/icons/minecraft/bow-icon.png",
+      "category": "icons/minecraft",
+      "width": 98,
+      "height": 86,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1016,
+        508,
+        84,
+        72
+      ]
+    },
+    {
+      "name": "creeper-icon.png",
+      "path": "assets/icons/minecraft/creeper-icon.png",
+      "category": "icons/minecraft",
+      "width": 98,
+      "height": 89,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        644,
+        584,
+        84,
+        76
+      ]
+    },
+    {
+      "name": "ender-pearl-icon.png",
+      "path": "assets/icons/minecraft/ender-pearl-icon.png",
+      "category": "icons/minecraft",
+      "width": 96,
+      "height": 89,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        734,
+        584,
+        84,
+        76
+      ]
+    },
+    {
+      "name": "enchanting-table-icon.png",
+      "path": "assets/icons/minecraft/enchanting-table-icon.png",
+      "category": "icons/minecraft",
+      "width": 97,
+      "height": 89,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        822,
+        584,
+        84,
+        76
+      ]
+    },
+    {
+      "name": "furnace-icon.png",
+      "path": "assets/icons/minecraft/furnace-icon.png",
+      "category": "icons/minecraft",
+      "width": 97,
+      "height": 89,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        911,
+        584,
+        84,
+        76
+      ]
+    },
+    {
+      "name": "crafting-table-icon.png",
+      "path": "assets/icons/minecraft/crafting-table-icon.png",
+      "category": "icons/minecraft",
+      "width": 98,
+      "height": 89,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        999,
+        584,
+        84,
+        76
+      ]
+    },
+    {
+      "name": "anvil-icon.png",
+      "path": "assets/icons/minecraft/anvil-icon.png",
+      "category": "icons/minecraft",
+      "width": 96,
+      "height": 88,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1087,
+        584,
+        84,
+        76
+      ]
+    },
+    {
+      "name": "grass-block-resource-icon.png",
+      "path": "assets/icons/resource-packs/grass-block-resource-icon.png",
+      "category": "icons/resource-packs",
+      "width": 97,
+      "height": 82,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        43,
+        713,
+        84,
+        68
+      ]
+    },
+    {
+      "name": "dirt-block-resource-icon.png",
+      "path": "assets/icons/resource-packs/dirt-block-resource-icon.png",
+      "category": "icons/resource-packs",
+      "width": 96,
+      "height": 82,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        135,
+        713,
+        84,
+        68
+      ]
+    },
+    {
+      "name": "stone-block-resource-icon.png",
+      "path": "assets/icons/resource-packs/stone-block-resource-icon.png",
+      "category": "icons/resource-packs",
+      "width": 98,
+      "height": 82,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        225,
+        713,
+        84,
+        68
+      ]
+    },
+    {
+      "name": "furnace-block-resource-icon.png",
+      "path": "assets/icons/resource-packs/furnace-block-resource-icon.png",
+      "category": "icons/resource-packs",
+      "width": 98,
+      "height": 82,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        314,
+        713,
+        84,
+        68
+      ]
+    },
+    {
+      "name": "chest-resource-icon.png",
+      "path": "assets/icons/resource-packs/chest-resource-icon.png",
+      "category": "icons/resource-packs",
+      "width": 98,
+      "height": 82,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        403,
+        713,
+        84,
+        68
+      ]
+    },
+    {
+      "name": "bookshelf-resource-icon.png",
+      "path": "assets/icons/resource-packs/bookshelf-resource-icon.png",
+      "category": "icons/resource-packs",
+      "width": 95,
+      "height": 82,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        492,
+        713,
+        84,
+        68
+      ]
+    },
+    {
+      "name": "sword-mod-icon.png",
+      "path": "assets/icons/mods/sword-mod-icon.png",
+      "category": "icons/mods",
+      "width": 98,
+      "height": 81,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        43,
+        784,
+        84,
+        68
+      ]
+    },
+    {
+      "name": "chestplate-mod-icon.png",
+      "path": "assets/icons/mods/chestplate-mod-icon.png",
+      "category": "icons/mods",
+      "width": 98,
+      "height": 81,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        135,
+        784,
+        84,
+        68
+      ]
+    },
+    {
+      "name": "helmet-mod-icon.png",
+      "path": "assets/icons/mods/helmet-mod-icon.png",
+      "category": "icons/mods",
+      "width": 96,
+      "height": 81,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        225,
+        784,
+        84,
+        68
+      ]
+    },
+    {
+      "name": "boots-mod-icon.png",
+      "path": "assets/icons/mods/boots-mod-icon.png",
+      "category": "icons/mods",
+      "width": 98,
+      "height": 81,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        314,
+        784,
+        84,
+        68
+      ]
+    },
+    {
+      "name": "potion-mod-icon.png",
+      "path": "assets/icons/mods/potion-mod-icon.png",
+      "category": "icons/mods",
+      "width": 98,
+      "height": 81,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        403,
+        784,
+        84,
+        68
+      ]
+    },
+    {
+      "name": "emerald-mod-icon.png",
+      "path": "assets/icons/mods/emerald-mod-icon.png",
+      "category": "icons/mods",
+      "width": 97,
+      "height": 81,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        492,
+        784,
+        84,
+        68
+      ]
+    },
+    {
+      "name": "discord-icon.png",
+      "path": "assets/icons/social/discord-icon.png",
+      "category": "icons/social",
+      "width": 91,
+      "height": 84,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        647,
+        712,
+        78,
+        72
+      ]
+    },
+    {
+      "name": "youtube-icon.png",
+      "path": "assets/icons/social/youtube-icon.png",
+      "category": "icons/social",
+      "width": 83,
+      "height": 82,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        726,
+        712,
+        78,
+        72
+      ]
+    },
+    {
+      "name": "github-icon.png",
+      "path": "assets/icons/social/github-icon.png",
+      "category": "icons/social",
+      "width": 85,
+      "height": 84,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        801,
+        712,
+        78,
+        72
+      ]
+    },
+    {
+      "name": "website-icon.png",
+      "path": "assets/icons/social/website-icon.png",
+      "category": "icons/social",
+      "width": 91,
+      "height": 84,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        881,
+        712,
+        78,
+        72
+      ]
+    },
+    {
+      "name": "x-twitter-icon.png",
+      "path": "assets/icons/social/x-twitter-icon.png",
+      "category": "icons/social",
+      "width": 91,
+      "height": 84,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        963,
+        712,
+        78,
+        72
+      ]
+    },
+    {
+      "name": "external-link-icon.png",
+      "path": "assets/icons/social/external-link-icon.png",
+      "category": "icons/social",
+      "width": 91,
+      "height": 84,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1045,
+        712,
+        78,
+        72
+      ]
+    },
+    {
+      "name": "online-dot-green.png",
+      "path": "assets/icons/status/online-dot-green.png",
+      "category": "icons/status",
+      "width": 47,
+      "height": 47,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1339,
+        361,
+        38,
+        38
+      ]
+    },
+    {
+      "name": "away-dot-orange.png",
+      "path": "assets/icons/status/away-dot-orange.png",
+      "category": "icons/status",
+      "width": 48,
+      "height": 48,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1384,
+        361,
+        38,
+        38
+      ]
+    },
+    {
+      "name": "offline-dot-red.png",
+      "path": "assets/icons/status/offline-dot-red.png",
+      "category": "icons/status",
+      "width": 47,
+      "height": 47,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1429,
+        361,
+        38,
+        38
+      ]
+    },
+    {
+      "name": "wifi-icon.png",
+      "path": "assets/icons/status/wifi-icon.png",
+      "category": "icons/status",
+      "width": 51,
+      "height": 45,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1478,
+        361,
+        38,
+        38
+      ]
+    },
+    {
+      "name": "signal-icon.png",
+      "path": "assets/icons/status/signal-icon.png",
+      "category": "icons/status",
+      "width": 50,
+      "height": 47,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1531,
+        360,
+        40,
+        40
+      ]
+    },
+    {
+      "name": "premium-crown-icon.png",
+      "path": "assets/icons/status/premium-crown-icon.png",
+      "category": "icons/status",
+      "width": 57,
+      "height": 52,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1580,
+        359,
+        48,
+        42
+      ]
+    },
+    {
+      "name": "check-status-icon.png",
+      "path": "assets/icons/status/check-status-icon.png",
+      "category": "icons/status",
+      "width": 53,
+      "height": 54,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1339,
+        411,
+        40,
+        40
+      ]
+    },
+    {
+      "name": "exclamation-status-icon.png",
+      "path": "assets/icons/status/exclamation-status-icon.png",
+      "category": "icons/status",
+      "width": 54,
+      "height": 54,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1387,
+        411,
+        40,
+        40
+      ]
+    },
+    {
+      "name": "info-status-icon.png",
+      "path": "assets/icons/status/info-status-icon.png",
+      "category": "icons/status",
+      "width": 54,
+      "height": 54,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1435,
+        411,
+        40,
+        40
+      ]
+    },
+    {
+      "name": "question-status-icon.png",
+      "path": "assets/icons/status/question-status-icon.png",
+      "category": "icons/status",
+      "width": 54,
+      "height": 54,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1482,
+        411,
+        40,
+        40
+      ]
+    },
+    {
+      "name": "warning-status-icon.png",
+      "path": "assets/icons/status/warning-status-icon.png",
+      "category": "icons/status",
+      "width": 58,
+      "height": 54,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1531,
+        411,
+        44,
+        40
+      ]
+    },
+    {
+      "name": "blocked-status-icon.png",
+      "path": "assets/icons/status/blocked-status-icon.png",
+      "category": "icons/status",
+      "width": 46,
+      "height": 47,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1585,
+        411,
+        42,
+        40
+      ]
+    },
+    {
+      "name": "star-icon.png",
+      "path": "assets/icons/miscellaneous/star-icon.png",
+      "category": "icons/miscellaneous",
+      "width": 95,
+      "height": 85,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1203,
+        508,
+        82,
+        72
+      ]
+    },
+    {
+      "name": "heart-icon.png",
+      "path": "assets/icons/miscellaneous/heart-icon.png",
+      "category": "icons/miscellaneous",
+      "width": 93,
+      "height": 85,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1290,
+        508,
+        82,
+        72
+      ]
+    },
+    {
+      "name": "thumbs-up-icon.png",
+      "path": "assets/icons/miscellaneous/thumbs-up-icon.png",
+      "category": "icons/miscellaneous",
+      "width": 95,
+      "height": 85,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1377,
+        508,
+        82,
+        72
+      ]
+    },
+    {
+      "name": "thumbs-down-icon.png",
+      "path": "assets/icons/miscellaneous/thumbs-down-icon.png",
+      "category": "icons/miscellaneous",
+      "width": 95,
+      "height": 85,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1464,
+        508,
+        82,
+        72
+      ]
+    },
+    {
+      "name": "gift-icon.png",
+      "path": "assets/icons/miscellaneous/gift-icon.png",
+      "category": "icons/miscellaneous",
+      "width": 94,
+      "height": 85,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1551,
+        508,
+        82,
+        72
+      ]
+    },
+    {
+      "name": "crown-icon.png",
+      "path": "assets/icons/miscellaneous/crown-icon.png",
+      "category": "icons/miscellaneous",
+      "width": 90,
+      "height": 84,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1207,
+        584,
+        76,
+        76
+      ]
+    },
+    {
+      "name": "award-icon.png",
+      "path": "assets/icons/miscellaneous/award-icon.png",
+      "category": "icons/miscellaneous",
+      "width": 90,
+      "height": 83,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1287,
+        584,
+        76,
+        76
+      ]
+    },
+    {
+      "name": "tag-icon.png",
+      "path": "assets/icons/miscellaneous/tag-icon.png",
+      "category": "icons/miscellaneous",
+      "width": 79,
+      "height": 83,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1361,
+        584,
+        66,
+        76
+      ]
+    },
+    {
+      "name": "cart-icon.png",
+      "path": "assets/icons/miscellaneous/cart-icon.png",
+      "category": "icons/miscellaneous",
+      "width": 78,
+      "height": 83,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1427,
+        584,
+        66,
+        76
+      ]
+    },
+    {
+      "name": "globe-icon.png",
+      "path": "assets/icons/miscellaneous/globe-icon.png",
+      "category": "icons/miscellaneous",
+      "width": 80,
+      "height": 84,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1494,
+        584,
+        70,
+        76
+      ]
+    },
+    {
+      "name": "mail-icon.png",
+      "path": "assets/icons/miscellaneous/mail-icon.png",
+      "category": "icons/miscellaneous",
+      "width": 78,
+      "height": 81,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1562,
+        584,
+        76,
+        76
+      ]
+    },
+    {
+      "name": "play-button.png",
+      "path": "assets/buttons/primary/play-button.png",
+      "category": "buttons/primary",
+      "width": 430,
+      "height": 128,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        36,
+        228,
+        416,
+        114
+      ]
+    },
+    {
+      "name": "install-button.png",
+      "path": "assets/buttons/secondary/install-button.png",
+      "category": "buttons/secondary",
+      "width": 232,
+      "height": 101,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        38,
+        358,
+        220,
+        89
+      ]
+    },
+    {
+      "name": "update-button.png",
+      "path": "assets/buttons/secondary/update-button.png",
+      "category": "buttons/secondary",
+      "width": 242,
+      "height": 101,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        270,
+        358,
+        230,
+        89
+      ]
+    },
+    {
+      "name": "launch-button.png",
+      "path": "assets/buttons/secondary/launch-button.png",
+      "category": "buttons/secondary",
+      "width": 214,
+      "height": 101,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        511,
+        358,
+        205,
+        89
+      ]
+    },
+    {
+      "name": "play-circle-button.png",
+      "path": "assets/buttons/icon-buttons/play-circle-button.png",
+      "category": "buttons/icon-buttons",
+      "width": 120,
+      "height": 119,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        466,
+        226,
+        114,
+        112
+      ]
+    },
+    {
+      "name": "launch-circle-button.png",
+      "path": "assets/buttons/icon-buttons/launch-circle-button.png",
+      "category": "buttons/icon-buttons",
+      "width": 137,
+      "height": 136,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        592,
+        218,
+        130,
+        126
+      ]
+    },
+    {
+      "name": "arrow-left-button.png",
+      "path": "assets/buttons/icon-buttons/arrow-left-button.png",
+      "category": "buttons/icon-buttons",
+      "width": 82,
+      "height": 82,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        764,
+        378,
+        68,
+        68
+      ]
+    },
+    {
+      "name": "arrow-right-button.png",
+      "path": "assets/buttons/icon-buttons/arrow-right-button.png",
+      "category": "buttons/icon-buttons",
+      "width": 82,
+      "height": 82,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        843,
+        378,
+        68,
+        68
+      ]
+    },
+    {
+      "name": "arrow-up-button.png",
+      "path": "assets/buttons/icon-buttons/arrow-up-button.png",
+      "category": "buttons/icon-buttons",
+      "width": 83,
+      "height": 82,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        926,
+        378,
+        70,
+        68
+      ]
+    },
+    {
+      "name": "arrow-down-button.png",
+      "path": "assets/buttons/icon-buttons/arrow-down-button.png",
+      "category": "buttons/icon-buttons",
+      "width": 82,
+      "height": 82,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1006,
+        378,
+        68,
+        68
+      ]
+    },
+    {
+      "name": "more-options-button.png",
+      "path": "assets/buttons/icon-buttons/more-options-button.png",
+      "category": "buttons/icon-buttons",
+      "width": 93,
+      "height": 82,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1200,
+        378,
+        84,
+        68
+      ]
+    },
+    {
+      "name": "window-minimize-button.png",
+      "path": "assets/buttons/icon-buttons/window-minimize-button.png",
+      "category": "buttons/icon-buttons",
+      "width": 106,
+      "height": 94,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1338,
+        228,
+        92,
+        80
+      ]
+    },
+    {
+      "name": "window-maximize-button.png",
+      "path": "assets/buttons/icon-buttons/window-maximize-button.png",
+      "category": "buttons/icon-buttons",
+      "width": 106,
+      "height": 93,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1440,
+        228,
+        92,
+        80
+      ]
+    },
+    {
+      "name": "window-close-button.png",
+      "path": "assets/buttons/icon-buttons/window-close-button.png",
+      "category": "buttons/icon-buttons",
+      "width": 102,
+      "height": 94,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1542,
+        228,
+        88,
+        80
+      ]
+    },
+    {
+      "name": "toggle-on.png",
+      "path": "assets/controls/toggles/toggle-on.png",
+      "category": "controls/toggles",
+      "width": 118,
+      "height": 71,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        760,
+        234,
+        114,
+        66
+      ]
+    },
+    {
+      "name": "toggle-off.png",
+      "path": "assets/controls/toggles/toggle-off.png",
+      "category": "controls/toggles",
+      "width": 111,
+      "height": 70,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        888,
+        234,
+        106,
+        66
+      ]
+    },
+    {
+      "name": "checkbox-checked.png",
+      "path": "assets/controls/checkboxes/checkbox-checked.png",
+      "category": "controls/checkboxes",
+      "width": 61,
+      "height": 62,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1010,
+        238,
+        56,
+        55
+      ]
+    },
+    {
+      "name": "checkbox-unchecked.png",
+      "path": "assets/controls/checkboxes/checkbox-unchecked.png",
+      "category": "controls/checkboxes",
+      "width": 62,
+      "height": 62,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1072,
+        238,
+        56,
+        55
+      ]
+    },
+    {
+      "name": "radio-selected.png",
+      "path": "assets/controls/radio/radio-selected.png",
+      "category": "controls/radio",
+      "width": 63,
+      "height": 64,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1142,
+        234,
+        60,
+        60
+      ]
+    },
+    {
+      "name": "radio-unselected.png",
+      "path": "assets/controls/radio/radio-unselected.png",
+      "category": "controls/radio",
+      "width": 63,
+      "height": 64,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1208,
+        234,
+        58,
+        60
+      ]
+    },
+    {
+      "name": "slider-horizontal.png",
+      "path": "assets/controls/sliders/slider-horizontal.png",
+      "category": "controls/sliders",
+      "width": 292,
+      "height": 57,
+      "format": "PNG RGBA",
+      "status": "partial",
+      "note": "Track and knob are exported together (track-only is not separable without redrawing it). Use slider-knob.png for the knob alone.",
+      "source_region_xywh": [
+        760,
+        312,
+        290,
+        52
+      ]
+    },
+    {
+      "name": "volume-slider.png",
+      "path": "assets/controls/sliders/volume-slider.png",
+      "category": "controls/sliders",
+      "width": 129,
+      "height": 57,
+      "format": "PNG RGBA",
+      "status": "partial",
+      "note": "Track and knob exported together; knob alone is slider-knob.png.",
+      "source_region_xywh": [
+        1126,
+        312,
+        158,
+        52
+      ]
+    },
+    {
+      "name": "volume-icon.png",
+      "path": "assets/controls/sliders/volume-icon.png",
+      "category": "controls/sliders",
+      "width": 58,
+      "height": 54,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1064,
+        314,
+        56,
+        48
+      ]
+    },
+    {
+      "name": "slider-knob.png",
+      "path": "assets/controls/sliders/slider-knob.png",
+      "category": "controls/sliders",
+      "width": 61,
+      "height": 57,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        870,
+        312,
+        54,
+        54
+      ]
+    },
+    {
+      "name": "scrollbar-vertical.png",
+      "path": "assets/controls/sliders/scrollbar-vertical.png",
+      "category": "controls/sliders",
+      "width": 60,
+      "height": 167,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1594,
+        704,
+        52,
+        156
+      ]
+    },
+    {
+      "name": "dropdown-arrow-button.png",
+      "path": "assets/controls/dropdowns/dropdown-arrow-button.png",
+      "category": "controls/dropdowns",
+      "width": 99,
+      "height": 82,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1094,
+        376,
+        92,
+        72
+      ]
+    },
+    {
+      "name": "notification-panel.png",
+      "path": "assets/panels/notifications/notification-panel.png",
+      "category": "panels/notifications",
+      "width": 164,
+      "height": 159,
+      "format": "PNG RGBA",
+      "status": "partial",
+      "note": "Semi-transparent glass panel: the sky behind it is baked into the pixels (true per-pixel alpha is not recoverable). Contains the 4 rows with text.",
+      "source_region_xywh": [
+        1188,
+        706,
+        156,
+        148
+      ]
+    },
+    {
+      "name": "notification-success-icon.png",
+      "path": "assets/panels/notifications/notification-success-icon.png",
+      "category": "panels/notifications",
+      "width": 39,
+      "height": 39,
+      "format": "PNG RGBA",
+      "status": "partial",
+      "note": "Only ~24 px in the source: clean round shape, but soft/low resolution.",
+      "source_region_xywh": [
+        1204,
+        716,
+        28,
+        28
+      ]
+    },
+    {
+      "name": "notification-info-icon.png",
+      "path": "assets/panels/notifications/notification-info-icon.png",
+      "category": "panels/notifications",
+      "width": 41,
+      "height": 42,
+      "format": "PNG RGBA",
+      "status": "partial",
+      "note": "Only ~24 px in the source: soft/low resolution.",
+      "source_region_xywh": [
+        1204,
+        749,
+        28,
+        28
+      ]
+    },
+    {
+      "name": "notification-warning-icon.png",
+      "path": "assets/panels/notifications/notification-warning-icon.png",
+      "category": "panels/notifications",
+      "width": 39,
+      "height": 40,
+      "format": "PNG RGBA",
+      "status": "partial",
+      "note": "Only ~24 px in the source: soft/low resolution.",
+      "source_region_xywh": [
+        1204,
+        782,
+        28,
+        28
+      ]
+    },
+    {
+      "name": "notification-error-icon.png",
+      "path": "assets/panels/notifications/notification-error-icon.png",
+      "category": "panels/notifications",
+      "width": 39,
+      "height": 39,
+      "format": "PNG RGBA",
+      "status": "partial",
+      "note": "Only ~24 px in the source: soft/low resolution.",
+      "source_region_xywh": [
+        1204,
+        815,
+        28,
+        28
+      ]
+    },
+    {
+      "name": "sky-card.png",
+      "path": "assets/panels/cards/sky-card.png",
+      "category": "panels/cards",
+      "width": 229,
+      "height": 94,
+      "format": "PNG RGBA",
+      "status": "partial",
+      "note": "Glass card showing a sky image; shape is clean, but its translucency is baked in (opaque).",
+      "source_region_xywh": [
+        1358,
+        704,
+        220,
+        94
+      ]
+    },
+    {
+      "name": "profile-bar.png",
+      "path": "assets/panels/profiles/profile-bar.png",
+      "category": "panels/profiles",
+      "width": 229,
+      "height": 72,
+      "format": "PNG RGBA",
+      "status": "partial",
+      "note": "Glass bar: shape clean, translucency baked in (opaque).",
+      "source_region_xywh": [
+        1358,
+        798,
+        220,
+        64
+      ]
+    },
+    {
+      "name": "profile-avatar.png",
+      "path": "assets/panels/profiles/profile-avatar.png",
+      "category": "panels/profiles",
+      "width": 55,
+      "height": 59,
+      "format": "PNG RGBA",
+      "status": "partial",
+      "note": "Avatar silhouette only; its circular backing is translucent and not separable from the bar behind it.",
+      "source_region_xywh": [
+        1376,
+        806,
+        54,
+        54
+      ]
+    },
+    {
+      "name": "cloud-decoration-01.png",
+      "path": "assets/decorations/clouds/cloud-decoration-01.png",
+      "category": "decorations/clouds",
+      "width": 53,
+      "height": 46,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        38,
+        14,
+        42,
+        40
+      ]
+    },
+    {
+      "name": "cloud-decoration-02.png",
+      "path": "assets/decorations/clouds/cloud-decoration-02.png",
+      "category": "decorations/clouds",
+      "width": 77,
+      "height": 59,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        48,
+        874,
+        70,
+        56
+      ]
+    },
+    {
+      "name": "separator-star-ornament.png",
+      "path": "assets/decorations/separators/separator-star-ornament.png",
+      "category": "decorations/separators",
+      "width": 102,
+      "height": 50,
+      "format": "PNG RGBA",
+      "status": "partial",
+      "note": "Only the star and the two tiny end sparkles were recovered; the thin fading horizontal line is nearly the same tone as the sky and could not be separated. Line not included.",
+      "source_region_xywh": [
+        596,
+        886,
+        292,
+        36
+      ]
+    },
+    {
+      "name": "sparkle-pair-left.png",
+      "path": "assets/decorations/separators/sparkle-pair-left.png",
+      "category": "decorations/separators",
+      "width": 51,
+      "height": 46,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1300,
+        886,
+        50,
+        36
+      ]
+    },
+    {
+      "name": "sparkle-pair-right.png",
+      "path": "assets/decorations/separators/sparkle-pair-right.png",
+      "category": "decorations/separators",
+      "width": 48,
+      "height": 46,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1590,
+        886,
+        44,
+        36
+      ]
+    },
+    {
+      "name": "sparkle-single.png",
+      "path": "assets/decorations/separators/sparkle-single.png",
+      "category": "decorations/separators",
+      "width": 30,
+      "height": 33,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "source_region_xywh": [
+        1166,
+        888,
+        32,
+        30
+      ]
+    },
+    {
+      "name": "play-button-bg.png",
+      "path": "assets/buttons/cloud-buttons/play-button-bg.png",
+      "category": "buttons/cloud-buttons",
+      "width": 430,
+      "height": 128,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "note": "Glyph removed by harmonic fill of the interior gradient (generated pixels inside the glyph zone only). Slight blue residue at far left/right tips.",
+      "source_region_xywh": [
+        36,
+        228,
+        416,
+        114
+      ]
+    },
+    {
+      "name": "install-button-bg.png",
+      "path": "assets/buttons/cloud-buttons/install-button-bg.png",
+      "category": "buttons/cloud-buttons",
+      "width": 232,
+      "height": 101,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "note": "Icon and text removed by harmonic fill of the interior gradient (generated pixels inside the glyph zone only).",
+      "source_region_xywh": [
+        38,
+        358,
+        220,
+        89
+      ]
+    },
+    {
+      "name": "update-button-bg.png",
+      "path": "assets/buttons/cloud-buttons/update-button-bg.png",
+      "category": "buttons/cloud-buttons",
+      "width": 242,
+      "height": 101,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "note": "Icon and text removed by harmonic fill of the interior gradient (generated pixels inside the glyph zone only).",
+      "source_region_xywh": [
+        270,
+        358,
+        230,
+        89
+      ]
+    },
+    {
+      "name": "launch-button-bg.png",
+      "path": "assets/buttons/cloud-buttons/launch-button-bg.png",
+      "category": "buttons/cloud-buttons",
+      "width": 214,
+      "height": 101,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "note": "Icon and text removed by harmonic fill of the interior gradient (generated pixels inside the glyph zone only).",
+      "source_region_xywh": [
+        511,
+        358,
+        205,
+        89
+      ]
+    },
+    {
+      "name": "play-circle-button-bg.png",
+      "path": "assets/buttons/cloud-buttons/play-circle-button-bg.png",
+      "category": "buttons/cloud-buttons",
+      "width": 120,
+      "height": 119,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "note": "Glyph removed by harmonic fill of the interior gradient; faint shading difference where the glyph was.",
+      "source_region_xywh": [
+        466,
+        226,
+        114,
+        112
+      ]
+    },
+    {
+      "name": "launch-circle-button-bg.png",
+      "path": "assets/buttons/cloud-buttons/launch-circle-button-bg.png",
+      "category": "buttons/cloud-buttons",
+      "width": 137,
+      "height": 136,
+      "format": "PNG RGBA",
+      "status": "ok",
+      "note": "Glyph removed by harmonic fill of the interior gradient; faint shading difference where the glyph was.",
+      "source_region_xywh": [
+        592,
+        218,
+        130,
+        126
+      ]
+    }
+  ]
+}

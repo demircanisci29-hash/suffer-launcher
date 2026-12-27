@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "suffer.probe.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "WindowMixin",
+    "TickMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

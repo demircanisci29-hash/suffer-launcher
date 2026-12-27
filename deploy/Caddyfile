@@ -1,0 +1,5 @@
+# Caddy obtains and renews the TLS certificate automatically.
+cloud.example.com {
+    request_body { max_size 520MB }
+    reverse_proxy suffer-cloud:8787
+}
