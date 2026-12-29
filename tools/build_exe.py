@@ -12,7 +12,6 @@ import json
 import os
 import re
 import shutil
-import struct
 import subprocess
 import sys
 import tempfile
@@ -23,21 +22,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BUILD, DIST = ROOT / "build", ROOT / "dist"
 PACKAGES = ("requests", "urllib3", "certifi", "charset-normalizer", "idna")
-
-
-def make_icon(target: Path) -> None:
-    """The painted logo as an .ico file with all sizes Windows asks for."""
-    code = "import sys; sys.path.insert(0, sys.argv[1])\nfrom PySide6.QtGui import QGuiApplication\nfrom pathlib import Path\napp = QGuiApplication([])\n" \
-           "from suffer.ui.liquid.icons import app_icon\nicon = app_icon()\nfor s in (16, 24, 32, 48, 64, 128, 256): icon.pixmap(s, s).toImage().save(str(Path(sys.argv[2]) / f'{s}.png'))\n"
-    folder = target.parent / "icon"
-    folder.mkdir(exist_ok=True)
-    subprocess.run([sys.executable, "-c", code, str(ROOT), str(folder)], check=True, env=dict(os.environ, QT_QPA_PLATFORM="offscreen", QT_SCALE_FACTOR="1"))
-    images = [(int(p.stem), p.read_bytes()) for p in sorted(folder.glob("*.png"), key=lambda p: int(p.stem))]
-    at, head, body = 6 + 16 * len(images), struct.pack("<HHH", 0, 1, len(images)), b""
-    for size, png in images:
-        head += struct.pack("<BBBBHHII", size % 256, size % 256, 0, 0, 1, 32, len(png), at + len(body))
-        body += png
-    target.write_bytes(head + body)
 
 
 def collect_licences(target: Path) -> None:
@@ -75,7 +59,7 @@ def main() -> None:
     folder, packed = DIST / "Suffer Launcher", DIST / f"Suffer-Launcher-{version}-win64.zip"
     if not a.no_build:
         BUILD.mkdir(exist_ok=True)
-        make_icon(BUILD / "icon.ico")
+        shutil.copy(ROOT / "assets" / "launcher.ico", BUILD / "icon.ico")                  # made by tools/make_shortcut.py
         collect_licences(BUILD / "licenses")
         subprocess.run([sys.executable, "-m", "PyInstaller", str(ROOT / "packaging" / "suffer-launcher.spec"), "--distpath", str(DIST), "--workpath", str(BUILD / "pyinstaller"), "--noconfirm", "--log-level", "WARN", "--clean"],
                        check=True, env=dict(os.environ, SUFFER_BUILD_DIR=str(BUILD), SUFFER_VERSION=version))

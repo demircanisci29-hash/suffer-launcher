@@ -5,11 +5,12 @@ from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QVBoxLayout, QWidget
 from .base import Page
 from ..app_context import PAGE_ACCOUNTS, PAGE_DOWNLOADS, PAGE_INSTANCES, PAGE_STORE
+from ..core import ingame
 from ..core.packs import human_size, list_mods, list_resourcepacks
 from ..minecraft.progress import fmt_eta, fmt_speed
 from ..ui.anim import later
 from ..ui.liquid import (ElidedLabel, LaunchButton, LiquidGlassButton, LiquidGlassCard, LiquidGlassIconButton, LiquidGlassMessageBox, LiquidGlassPanel,
-                         LiquidGlassProgressBar, LiquidScrollArea, label, panel_layout)
+                         LiquidGlassProgressBar, LiquidScrollArea, label, panel_layout, set_tooltip)
 from ..ui.liquid.tokens import Type
 from ..ui.logview import LogDialog
 from ..ui.shell import LAUNCH_BUTTON, account_line
@@ -95,7 +96,9 @@ class HomePage(Page):
             chips.addWidget(c)
         chips.addStretch(1); col.addLayout(chips)
         top.addLayout(col, 1); cv.addLayout(top)
-        self.combo = InstanceCombo(ctx); self.combo.setToolTip("Switch to another instance"); self.combo.setMaximumWidth(430); cv.addWidget(self.combo)
+        self.combo = InstanceCombo(ctx); self.combo.setToolTip("Switch to another instance"); self.combo.setMaximumWidth(430)
+        self.c_menu = Chip("")                               # which menu Minecraft opens with
+        choice = QHBoxLayout(); choice.setSpacing(8); choice.addWidget(self.combo, 1); choice.addWidget(self.c_menu); choice.addStretch(0); cv.addLayout(choice)
         stats = QHBoxLayout(); stats.setSpacing(14)
         self.s_mods, self.s_packs, self.s_ram = Stat("mods", "active mods"), Stat("packs", "active resource packs"), Stat("memory", "memory")
         for s in (self.s_mods, self.s_packs, self.s_ram):
@@ -170,6 +173,9 @@ class HomePage(Page):
             self.icon.set_instance(self.ctx, inst)
             self.name.setFullText(inst.name)
             self.c_version.set(f"Minecraft {inst.mc_version}"); self.c_loader.set(inst.loader); self.c_played.set(inst.last_played_text())
+            menu = ingame.menu_for(inst.mc_version, inst.loader)
+            self.c_menu.set(("Black hole menu" if menu else "Original menu") if self.ctx.settings.ingame_menu else "", "accent" if menu else "text2")
+            set_tooltip(self.c_menu, "Minecraft opens with the black hole menu." if menu else f"Minecraft opens with its own menu here. The black hole menu needs {ingame.needs()}.")
             d = self.ctx.instance_dir(inst)
             self.s_mods.set(sum(1 for m in list_mods(d) if m.enabled))
             self.s_packs.set(sum(1 for p in list_resourcepacks(d) if p.enabled))

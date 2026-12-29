@@ -54,6 +54,7 @@ class AppContext(QObject):
         user_dir = Path(user_dir or USER_DIR)
         self.settings = Settings.load(user_dir / "settings.json")
         self._started = self._stopped = 0.0
+        self._own_menu_said: set[str] = set()
         Motion.configure(self.settings.animations, self.settings.performance_mode)
         self.store = InstanceStore(Path(self.settings.game_dir))
         self.launcher = LaunchService(self)
@@ -202,6 +203,9 @@ class AppContext(QObject):
         self.logs.clear()
         if self.settings.ingame_menu and not ingame.menu_for(inst.mc_version, inst.loader):
             self._on_log(inst.id, f"[launcher] This instance keeps Minecraft's own menu. The black hole menu needs {ingame.needs()}.")
+            if inst.id not in self._own_menu_said:                    # once, so that nobody waits for a menu that cannot come
+                self._own_menu_said.add(inst.id)
+                self.notice.emit(f"“{inst.name}” opens with Minecraft's own menu", f"The black hole menu needs {ingame.needs()}.", "info")
         self.launcher.launch(inst, self.launch_config(inst), lambda: self.account_manager.session_for(aid), self.instance_dir(inst))
 
     def cancel_launch(self):

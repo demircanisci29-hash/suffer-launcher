@@ -1,5 +1,5 @@
-"""The Windows program: is everything the launcher reads at run time packed, and does the self-test of a finished program work?"""
-import json, re, unittest
+"""The Windows program: is everything the launcher reads at run time packed, and does the self-test of a finished program work? And the desktop shortcut."""
+import json, re, struct, subprocess, sys, unittest
 from unittest import mock
 from gui_helpers import *
 from suffer import __version__, selftest
@@ -36,6 +36,19 @@ class SelfTestTests(GuiTest):
         code, out = self.run_it("launch", launch=lambda ctx: ctx.launchDone.emit("x", False, "Java is missing")); self.assertEqual((code, out["problems"], out["launch"], len(out["dialogs"])), (1, ["the game was not started"], [[False, "Java is missing"]], 1))
 
     def test_a_finished_game_is_a_success(self): code, out = self.run_it("launch", launch=lambda ctx: ctx.launchDone.emit("x", True, "")); self.assertEqual((code, out["problems"], out["dialogs"]), (0, [], []))
+
+
+@unittest.skipUnless(sys.platform == "win32", "Windows only")
+class ShortcutTests(GuiTest):
+    def test_shortcut_starts_this_folder_without_a_console(self):
+        sys.path.insert(0, str(ROOT / "tools")); self.addCleanup(sys.path.remove, str(ROOT / "tools")); import make_shortcut
+        folder = self.tmp / "Masa üstü"; folder.mkdir(); made = make_shortcut.make_shortcut(str(folder)); self.assertEqual(made, folder / "Suffer Launcher.lnk"); self.assertTrue(made.is_file())
+        read = "[Console]::OutputEncoding = [Text.Encoding]::UTF8; $s = (New-Object -ComObject WScript.Shell).CreateShortcut($args[0]); $s.TargetPath; $s.Arguments; $s.WorkingDirectory; $s.IconLocation"; script = self.tmp / "read.ps1"; script.write_text(read, encoding="utf-8-sig")
+        target, arguments, start_in, icon = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script), str(made)], capture_output=True, text=True, encoding="utf-8").stdout.splitlines()[:4]
+        self.assertEqual(Path(target).name.lower(), "pythonw.exe"); self.assertTrue(Path(target).is_file()); self.assertEqual(arguments, f'"{ROOT / "main.py"}"'); self.assertEqual(Path(start_in), ROOT); self.assertEqual(Path(icon.rsplit(",", 1)[0]), ROOT / "assets" / "launcher.ico")
+
+    def test_icon_has_every_size(self):
+        b = (ROOT / "assets" / "launcher.ico").read_bytes(); _, kind, n = struct.unpack("<HHH", b[:6]); self.assertEqual((kind, n), (1, 7)); self.assertEqual([b[6 + 16 * i] or 256 for i in range(n)], [16, 24, 32, 48, 64, 128, 256])
 
 
 if __name__ == "__main__":

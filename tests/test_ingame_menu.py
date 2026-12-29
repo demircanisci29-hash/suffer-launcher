@@ -141,6 +141,18 @@ class SettingTests(WindowTest):
         w = self.window(); w.go(PAGE_SETTINGS); p = w.pages[PAGE_SETTINGS]; p.show_section("Appearance"); pump(); self.assertTrue(p.ingame.isChecked()); self.assertTrue(p.ingame.isVisible()); p.ingame.click(); self.assertFalse(self.saved()["ingame_menu"])
         self.ctx.settings.ingame_menu = True; self.ctx.apply_settings(); self.assertTrue(p.ingame.isChecked())
 
+    def test_home_shows_which_menu_a_profile_opens_with(self):
+        w = self.window(0); home = w.pages[PAGE_HOME]; f, v = Instance("Space", "26.3", "Fabric"), Instance("Plain", "26.3", "Vanilla"); self.ctx.add_instance(f); self.ctx.add_instance(v)
+        self.ctx.select(f.id); self.assertEqual(home.c_menu.text(), "Black hole menu"); self.ctx.select(v.id); self.assertEqual(home.c_menu.text(), "Original menu"); self.assertIn("needs Fabric with Minecraft 26.3 or 1.21.11", home.c_menu.toolTip())
+        self.ctx.settings.ingame_menu = False; w.go(PAGE_SETTINGS); w.go(PAGE_HOME); self.assertFalse(home.c_menu.isVisible())
+
+    def test_starting_a_profile_without_the_menu_says_so_once(self):
+        self.window(0); f, v = Instance("Space", "26.3", "Fabric"), Instance("Plain", "26.3", "Vanilla"); self.ctx.add_instance(f); self.ctx.add_instance(v); said = []; self.ctx.notice.connect(lambda title, text, tone: said.append((title, text, tone)))
+        with mock.patch.object(self.ctx.launcher, "launch"):
+            for i in (f, v, v, f): self.ctx.select(i.id); self.ctx.launch_selected()
+            self.assertEqual(said, [("“Plain” opens with Minecraft's own menu", "The black hole menu needs Fabric with Minecraft 26.3 or 1.21.11.", "info")])
+            self.ctx.settings.ingame_menu = False; self.ctx._own_menu_said.clear(); self.ctx.select(v.id); self.ctx.launch_selected(); self.assertEqual(len(said), 1)
+
 
 class LaunchButtonTests(WindowTest):
     """The button turns into Cancel at the first click: a double click used to stop the launch it had just started."""
