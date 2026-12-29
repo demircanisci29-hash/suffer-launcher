@@ -97,7 +97,7 @@ Dünyaları tek tıkla yedekler, geri yükler ve taşır; geri yüklerken o anki
 
 ## İndirme ve kurulum
 
-1. [Releases](https://github.com/demircanisci29-hash/suffer-launcher/releases) sayfasından `Suffer-Launcher-0.4.0-dev-win64.zip` dosyasını indir.
+1. [Releases](https://github.com/demircanisci29-hash/suffer-launcher/releases) sayfasından `Suffer-Launcher-0.4.1-dev-win64.zip` dosyasını indir.
 2. Zip'i bir klasöre çıkar (dosyaların hepsi birlikte kalmalı).
 3. Klasördeki **Suffer Launcher.exe** dosyasını aç.
 
@@ -131,6 +131,7 @@ python main.py
 
 | Ne için | Komut |
 |---|---|
+| Masaüstüne kısayol koymak | `python tools/make_shortcut.py` |
 | Testler (kullanıcı verisine dokunmaz) | `python -m unittest discover -s tests -p "test_*.py"` |
 | Windows programını derlemek | `pip install -r packaging/requirements-build.txt`, sonra `python tools/build_exe.py` |
 | Oyun içi menüyü derlemek (JDK 25) | `cd ingame_menu`, sonra `gradlew` |
@@ -142,7 +143,7 @@ python main.py
 |---|---|
 | Launch oyunu açmıyor | Hata penceresindeki son satırlara bak. Kayıt dosyası: `%USERPROFILE%\.suffer_launcher\logs\launcher.log` |
 | "This game needs Java 21 or newer" | Settings → Java → **Automatic** seç; launcher doğru Java'yı kendisi bulur |
-| Oyunda kara delik yok | Profil Fabric ve 26.3 ya da 1.21.11 mi? Vanilla'da görünmez |
+| Oyunda kara delik yok | Home sayfasında profilin yanında **Black hole menu** yazmalı. **Original menu** yazıyorsa profil Vanilla ya da başka bir sürüm; Fabric ile 26.3 ya da 1.21.11 seç |
 | Menü bir modla çakışıyor | Settings → Appearance → *Black hole menu in Minecraft* anahtarını kapat |
 | Launcher yavaş | Settings → Appearance → Performance mode → **Low power** |
 | Ekran kartı sürücüsü sorunu | `SUFFER_BACKGROUND_SURFACE=software` ortam değişkeniyle başlat |
@@ -169,8 +170,8 @@ tests/                    otomatik testler
 
 ## Durum
 
-Bu bir **geliştirme sürümü** (0.4.0-dev). Günlük kullanımda Windows 11, Vanilla ve Fabric denendi. Henüz gerçek koşullarda denenmeyenler: Microsoft girişi (onaylı bir uygulama kimliği
-ister), CurseForge, Forge/NeoForge/Quilt kurulumu, Windows 10. Linux ve macOS denenmedi. 482 otomatik testin 458'i Windows'ta geçiyor; 20'si Linux'a göre yazıldığı için başarısız,
+Bu bir **geliştirme sürümü** (0.4.1-dev). Günlük kullanımda Windows 11, Vanilla ve Fabric denendi. Henüz gerçek koşullarda denenmeyenler: Microsoft girişi (onaylı bir uygulama kimliği
+ister), CurseForge, Forge/NeoForge/Quilt kurulumu, Windows 10. Linux ve macOS denenmedi. 486 otomatik testin 462'si Windows'ta geçiyor; 20'si Linux'a göre yazıldığı için başarısız,
 4'ü bu yüzden atlanıyor ([ayrıntılar](PHASE9_TECHNICAL_REPORT.md#5-tests)).
 
 ## Lisanslar

@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.4.0-dev (in progress) – Cloud Evolution
+## 0.4.1-dev (2026-12-29)
+### Fixed
+- Menu inside Minecraft: it could disappear until the next start of the game, because one image of the video arrived with a wrong length (seen once in a real game after leaving a
+  world; the cause was not found, docs/INGAME_MENU.md). Such an image is now left out, the image no longer depends on that length, and after any other problem the menu comes back
+  after ten seconds, at most twice.
+### Added
+- Home shows which menu a profile opens with (*Black hole menu* or *Original menu*), and starting a profile that cannot have the black hole menu says why.
+- `tools/make_shortcut.py` puts a desktop shortcut for the launcher in this folder.
+- 4 more tests.
+
+## 0.4.0-dev (2026-12-27) – Cloud Evolution
 ### Added
 - Real Minecraft engine: Mojang manifest (release/snapshot), client/libraries/assets/natives download with sha1/size verification,
   launch-argument generation (modern + legacy), log4j config, legacy asset layouts.

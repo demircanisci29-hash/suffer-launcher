@@ -89,10 +89,10 @@ If an installed file is in use (Windows locks the jars of a running game), the u
 | | |
 |---|---|
 | Phase 8 suite | 261 tests and `test_core.py`, a script that checks itself when it is imported; unchanged files |
-| New | 221 tests: design 17, components 38, background 36, window and pages 50, settings 7, cloud page 4 (against the real local cloud server), GPU 5, mod updates 29, in-game menu 29, Windows program 6 |
-| Result | 482 tests: 458 passed, 20 failed, 4 skipped. All 221 new tests pass |
+| New | 225 tests: design 17, components 38, background 36, window and pages 50, settings 7, cloud page 4 (against the real local cloud server), GPU 5, mod updates 29, in-game menu 31, Windows program and shortcut 8 |
+| Result | 486 tests: 462 passed, 20 failed, 4 skipped. All 225 new tests pass |
 
-`python -m unittest discover -s tests -p "test_*.py"` needs about 3 minutes here and ends with `Ran 482 tests`, `failures=3, errors=17, skipped=9`:
+`python -m unittest discover -s tests -p "test_*.py"` needs about 3 minutes here and ends with `Ran 486 tests`, `failures=3, errors=17, skipped=9`:
 these are the 20 failures explained below, the 4 skipped tests and the 5 GPU tests, which only run on request.
 
 The 4 skipped tests are marked in the project itself as not for Windows (they need POSIX shell scripts).
@@ -140,7 +140,7 @@ Minecraft and Fabric (750 MB) and started the game, which loaded the in-game men
 * The program is not signed. On the test computer Smart App Control was on: it allowed two builds of the folder version and blocked a third, and blocked the single exe file that was tried first.
   That is why there is no single file, and why the README explains how to run the launcher from its source code.
 
-This is a development version (`0.4.0-dev`): the interface was tested as described above, but it is not claimed to be production-ready.
+This is a development version (`0.4.1-dev`): the interface was tested as described above, but it is not claimed to be production-ready.
 
 ## 9. Acceptance criteria
 
