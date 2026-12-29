@@ -12,11 +12,11 @@ import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 /** Hands quads to Minecraft's GUI renderer. */
 public record Element(Quads quads, RenderPipeline pipeline, TextureSetup textureSetup) implements GuiElementRenderState {
     public Element(Quads q) {
-        this(q, Shaders.pipeline(q.look()), textures(q.textures()));
+        this(q, Shaders.pipeline(q.look()), textures(q.textures(), q.look() == Quads.Look.SKIN ? FilterMode.NEAREST : FilterMode.LINEAR));
     }
 
-    private static TextureSetup textures(Tex[] t) {
-        GpuSampler s = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
+    private static TextureSetup textures(Tex[] t, FilterMode filter) {
+        GpuSampler s = RenderSystem.getSamplerCache().getClampToEdge(filter);
         return switch (t.length) {
             case 0 -> TextureSetup.noTexture();
             case 1 -> TextureSetup.singleTexture(t[0].view(), s);

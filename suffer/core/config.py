@@ -53,6 +53,7 @@ class Settings:
     glass_intensity: int = 100            # percent
     performance_mode: str = "quality"     # quality | balanced | low
     ingame_menu: bool = True              # the black hole menu inside Minecraft (core/ingame.py)
+    ingame_opening: bool = True           # and its opening scene in place of the loading screen: Steve kicks the black hole into the Mojang logo
 
     from_older_version = False             # see load()
 
@@ -80,7 +81,7 @@ class Settings:
         for name, allowed in (("theme", THEME_IDS), ("background_fallback", BACKGROUND_FALLBACKS), ("performance_mode", PERFORMANCE_MODES)):
             if getattr(self, name) not in allowed:
                 setattr(self, name, getattr(d, name))
-        for name in ("background_crossfade", "mouse_glow", "animations", "ingame_menu"):
+        for name in ("background_crossfade", "mouse_glow", "animations", "ingame_menu", "ingame_opening"):
             if not isinstance(getattr(self, name), bool):
                 setattr(self, name, getattr(d, name))
         if not isinstance(self.background_dir, str):

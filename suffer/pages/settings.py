@@ -154,6 +154,8 @@ class SettingsPage(Page):
         g.addLayout(row("Performance mode", "Balanced: no light on the glass surfaces. Low power: also no pointer light, no page transitions, and never two videos at once.", self.performance))
         self.ingame = LiquidGlassToggle(s.ingame_menu); self.ingame.toggled.connect(lambda on: self._set("ingame_menu", on))
         g.addLayout(row("Black hole menu in Minecraft", f"The game's own menus get the black hole, the pointer light and this glass. Needs {ingame.needs()}.", self.ingame))
+        self.opening = LiquidGlassToggle(s.ingame_opening); self.opening.toggled.connect(lambda on: self._set("ingame_opening", on))
+        g.addLayout(row("Opening scene in Minecraft", "While the game loads, Steve plays with a small black hole. Then he kicks it into the Mojang logo, and it swallows everything and becomes the menu. A click or the space bar hurries it.", self.opening))
 
         b = self._panel(v, "Background")
         self.video = LiquidGlassToggle(s.background == "video"); self.video.toggled.connect(self._video_changed)
@@ -211,13 +213,14 @@ class SettingsPage(Page):
     def sync_controls(self, *_):
         """Show values that were changed elsewhere (cloud sync can change the background and the animations)."""
         s = self.s
-        for w, on in ((self.video, s.background == "video"), (self.anim, s.animations), (self.glow, s.mouse_glow), (self.crossfade, s.background_crossfade), (self.ingame, s.ingame_menu)):
+        for w, on in ((self.video, s.background == "video"), (self.anim, s.animations), (self.glow, s.mouse_glow), (self.crossfade, s.background_crossfade), (self.ingame, s.ingame_menu), (self.opening, s.ingame_opening)):
             if w.isChecked() != on:
                 w.set_state(on)
         for box, value in ((self.theme, s.theme), (self.performance, s.performance_mode)):
             if box.currentData() != value:
                 old = box.blockSignals(True); box.setCurrentIndex(max(0, box.findData(value))); box.blockSignals(old); box.update()
         (self.fb_image if self._fallback() == "static" else self.fb_gradient).set_state(True)
+        self.opening.setEnabled(s.ingame_menu)                      # the scene is part of the menu
         on = s.background == "video"
         for w in (self.interval, self.interval_lbl, self.crossfade, self.refresh_btn):
             w.setEnabled(on)

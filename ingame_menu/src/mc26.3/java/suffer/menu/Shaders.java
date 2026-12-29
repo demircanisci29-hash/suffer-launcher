@@ -34,6 +34,9 @@ public final class Shaders {
         ALL.put(Quads.Look.INK, base("ink", "ink", DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP, BindGroupLayouts.SAMPLER0).withColorTargetState(new ColorTargetState(ink)).build());
         ALL.put(Quads.Look.GLASS, base("glass", "glass", DefaultVertexFormat.ENTITY, BindGroupLayouts.SAMPLER0_SAMPLER1).withColorTargetState(new ColorTargetState(ink)).build());
         ALL.put(Quads.Look.GLASS_PLAIN, base("glass_plain", "glass", DefaultVertexFormat.ENTITY, null).withColorTargetState(new ColorTargetState(ink)).withShaderDefine("PLAIN").build());
+        ALL.put(Quads.Look.ORB, base("orb", "orb", DefaultVertexFormat.ENTITY, BindGroupLayouts.SAMPLER0_SAMPLER1_SAMPLER2).withColorTargetState(new ColorTargetState(ink)).build());
+        ALL.put(Quads.Look.LOGO, base("logo", "logo", DefaultVertexFormat.ENTITY, BindGroupLayouts.SAMPLER0).withColorTargetState(new ColorTargetState(ink)).build());
+        ALL.put(Quads.Look.SKIN, base("skin", "skin", DefaultVertexFormat.POSITION_TEX_COLOR, BindGroupLayouts.SAMPLER0).withColorTargetState(new ColorTargetState(ink)).build());
     }
 
     private Shaders() {}

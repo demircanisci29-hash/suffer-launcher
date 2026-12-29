@@ -1,5 +1,8 @@
 package suffer.menu;
 
+import com.mojang.blaze3d.platform.InputConstants;
+import java.io.IOException;
+import java.io.InputStream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -7,6 +10,7 @@ import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.PlayerSkin;
 
 /** The few calls that are named differently in the supported Minecraft versions. Every version has a class of this name. */
@@ -35,5 +39,15 @@ public final class Compat {
 
     static void nextLayer(Canvas g) {
         ((GuiGraphicsExtractor) g).nextStratum();
+    }
+
+    /** One of Minecraft's own files, no matter which resource packs are active. */
+    static InputStream vanilla(String path) throws IOException {
+        return Minecraft.getInstance().getVanillaPackResources().asResourceManager().open(Identifier.withDefaultNamespace(path));
+    }
+
+    /** Is one of the keys held down that people press when they do not want to wait? */
+    static boolean hurry() {
+        return InputConstants.isKeyDown(InputConstants.KEY_SPACE) || InputConstants.isKeyDown(InputConstants.KEY_ESCAPE) || InputConstants.isKeyDown(InputConstants.KEY_RETURN);
     }
 }

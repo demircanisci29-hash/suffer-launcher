@@ -20,6 +20,12 @@ public final class Tex {
         RenderSystem.getDevice().createCommandEncoder().writeToTexture(texture, pixels, 0, 0, 0, 0, texture.getWidth(0), texture.getHeight(0));
     }
 
+    /** Not before the frame that shows it has been drawn. */
+    void close() {
+        view.close();
+        texture.close();
+    }
+
     public GpuTextureView view() {
         return view;
     }

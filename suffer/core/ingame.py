@@ -34,8 +34,9 @@ def menu_for(mc_version: str, loader: str) -> Path | None:
     return None
 
 
-def start_arguments(jar: Path, theme: str, mods_dir: Path, own: str) -> str:
-    """The player's own start arguments (`own`) and those of the menu. `split_args` takes the result apart again."""
+def start_arguments(jar: Path, theme: str, mods_dir: Path, own: str, opening: bool = True) -> str:
+    """The player's own start arguments (`own`) and those of the menu. `opening`: also its scene in place of Minecraft's loading screen.
+    `split_args` takes the result apart again."""
     args = split_args(own)
     if not any(p.name.startswith(_PREFIX[:-1]) for p in mods_dir.glob("*.jar")):          # otherwise the player has added the mod by hand
         others = [a.removeprefix(_ADD) for a in args if a.startswith(_ADD)]
@@ -44,4 +45,6 @@ def start_arguments(jar: Path, theme: str, mods_dir: Path, own: str) -> str:
     if video.is_file():
         args.append(f"-Dsuffer.menu.video={video}")
     args.append(f"-Dsuffer.menu.theme={theme}")
+    if not opening:
+        args.append("-Dsuffer.menu.opening=off")
     return " ".join(f'"{a}"' if " " in a else a for a in args)

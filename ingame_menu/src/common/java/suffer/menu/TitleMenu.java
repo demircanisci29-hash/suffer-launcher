@@ -50,7 +50,7 @@ final class TitleMenu {
     private final Screen screen;
     private final List<Item> items = new ArrayList<>();
     private final boolean opening = !introduced;
-    private boolean showered;
+    private boolean showered, arrived;
     private int arranged, left, column, width, height;
     private float age, markTop, markSize;
     private Supplier<PlayerSkin> skin;
@@ -150,7 +150,11 @@ final class TitleMenu {
         width = screen.width;
         height = screen.height;
         arrange();
-        float exposure = opening ? .04f + .96f * Paint.out(age / 2.1f) : .55f + .45f * Paint.out(age / .5f), zoom = 1 + (opening ? .26f * (1 - Paint.out(age / 3.4f)) : .04f * (1 - Paint.out(age / .9f)));
+        if (age == 0 && Opening.arrived()) {                                          // the black hole is already there, so the rest can come at once
+            arrived = true;
+            age = .72f;
+        }
+        float exposure = arrived ? 1 : opening ? .04f + .96f * Paint.out(age / 2.1f) : .55f + .45f * Paint.out(age / .5f), zoom = arrived ? 1 : 1 + (opening ? .26f * (1 - Paint.out(age / 3.4f)) : .04f * (1 - Paint.out(age / .9f)));
         Backdrop.draw(g, width, height, .74f, exposure, zoom);
         if (!Backdrop.visible()) return;                                            // the first image is still being unpacked
         introduced = true;

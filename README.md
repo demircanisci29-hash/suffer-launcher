@@ -27,6 +27,9 @@ Aynı kara delik oyunun içinde de var: Minecraft'ın ana menüsü olur ve faren
 Oyunu launcher'dan başlatınca Minecraft'ın ana menüsü kara deliğe dönüşür. Arkada bir video döner. Fareyi oynattıkça imleçten ışıklar çıkar, deliğe yaklaştıkça hızlanıp
 ipliğe dönüşür ve içine düşer; deliğin halkası o noktada parlar. Tıklayınca da ışık saçılır.
 
+**Açılış sahnesi:** Oyun yüklenirken Mojang ekranının yerinde Steve küçük bir kara deliği top gibi sektirir. Her şey hazır olunca topa tekme atar; kara delik Mojang logosunu, sonra Steve'i ve adasını yutar,
+büyüyüp ana menünün arka planı olur. Beklemek istemezsen tıkla ya da boşluk tuşuna bas.
+
 Düğmeler Minecraft'ın kendi düğmeleridir, yalnızca görünüşleri değişir. Başka modların eklediği düğmeler, ipuçları ve klavye kullanımı çalışmaya devam eder.
 
 | Ayarlar ve dünya kurma | Dünyanın içinde |
@@ -38,7 +41,7 @@ Renkler launcher temasından gelir: **Liquid Black Hole** mor, **Blueshift** mav
 <div align="center"><img src="docs/media/game-themes.webp" width="800" alt="Aynı menü mor, mavi ve turuncu temalarda"></div>
 
 **Gerekenler:** Fabric ile Minecraft **26.3** ya da **1.21.11**. Başka mod gerekmez ve mods klasörüne hiçbir şey kopyalanmaz. Diğer sürümler ve Vanilla kendi menüsüyle açılır.<br>
-**Kapatmak için:** Settings → Appearance → *Black hole menu in Minecraft*.<br>
+**Kapatmak için:** Settings → Appearance → *Black hole menu in Minecraft*. Yalnızca açılış sahnesi için: *Opening scene in Minecraft*.<br>
 Test bilgisayarında (RTX 3050 dizüstü, 1080p) menü 60 FPS verdi, Minecraft'ın kendi menüsüyle aynı. Nasıl çalıştığı: [docs/INGAME_MENU.md](docs/INGAME_MENU.md).
 
 ---

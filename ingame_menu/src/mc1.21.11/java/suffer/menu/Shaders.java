@@ -26,6 +26,9 @@ final class Shaders {
         ALL.put(Quads.Look.INK, base("ink", "ink", DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP).withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA).withSampler("Sampler0").build());
         ALL.put(Quads.Look.GLASS, base("glass", "glass", DefaultVertexFormat.NEW_ENTITY).withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA).withSampler("Sampler0").withSampler("Sampler1").build());
         ALL.put(Quads.Look.GLASS_PLAIN, base("glass_plain", "glass", DefaultVertexFormat.NEW_ENTITY).withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA).withShaderDefine("PLAIN").build());
+        ALL.put(Quads.Look.ORB, base("orb", "orb", DefaultVertexFormat.NEW_ENTITY).withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA).withSampler("Sampler0").withSampler("Sampler1").withSampler("Sampler2").build());
+        ALL.put(Quads.Look.LOGO, base("logo", "logo", DefaultVertexFormat.NEW_ENTITY).withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA).withSampler("Sampler0").build());
+        ALL.put(Quads.Look.SKIN, base("skin", "skin", DefaultVertexFormat.POSITION_TEX_COLOR).withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA).withSampler("Sampler0").build());
     }
 
     private Shaders() {}

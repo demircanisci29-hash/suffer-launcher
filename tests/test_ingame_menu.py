@@ -63,6 +63,8 @@ class StartArgumentsTests(GuiTest):
 
     def test_an_instance_without_a_mods_folder(self): self.mods.rmdir(); self.assertEqual(len(self.made()), 3)
 
+    def test_the_opening_scene_can_be_left_out(self): self.assertEqual(split_args(ingame.start_arguments(self.jar, "redshift", self.mods, "-Xss2M", False)), [*self.made("-Xss2M"), "-Dsuffer.menu.opening=off"])
+
 
 class LaunchConfigTests(GuiTest):
     def ctx(self, **settings):
@@ -78,6 +80,10 @@ class LaunchConfigTests(GuiTest):
         self.assertEqual([p.name for p in c.instance_dir(self.fabric).rglob("*.jar")], [])
 
     def test_switched_off(self): self.assertEqual(self.ctx(ingame_menu=False).launch_config(self.fabric).jvm_args, "")
+
+    def test_opening_scene_follows_its_setting(self):
+        c = self.ctx(); self.assertNotIn("suffer.menu.opening", properties(c.launch_config(self.fabric).jvm_args)); c.settings.ingame_opening = False; self.assertEqual(properties(c.launch_config(self.fabric).jvm_args)["suffer.menu.opening"], "off")
+        c.settings.ingame_menu = False; self.assertEqual(c.launch_config(self.fabric).jvm_args, "")
 
     def test_colours_follow_the_theme(self):
         c = self.ctx()
@@ -109,6 +115,16 @@ class ShippedFilesTests(unittest.TestCase):
                 for folder in ("common", f"mc{mc}"):
                     for f in (SOURCES / folder / "java").rglob("*.java"): self.assertIn(f.relative_to(SOURCES / folder / "java").with_suffix(".class").as_posix(), z.namelist())
 
+    def test_steve_and_the_mojang_logo_are_not_shipped(self):
+        """The opening scene reads them from the game that is running; the only picture in the mod is the menu's own."""
+        for mc in JARS:
+            with zipfile.ZipFile(INGAME_DIR / f"suffer-menu-{mc}.jar") as z: self.assertEqual([n for n in z.namelist() if n.lower().endswith((".png", ".jpg", ".ogg"))], ["assets/suffer_menu/ui.png"])
+
+    def test_steve_and_the_logo_fall_in_the_same_way(self):
+        """The movement is calculated twice: in Java for Steve and his island, in a shader for the logo."""
+        java, shader = (SOURCES / "common/java/suffer/menu/Pull.java").read_text(encoding="utf-8"), (SOURCES / "common/resources/assets/suffer_menu/shaders/logo.fsh").read_text(encoding="utf-8")
+        numbers = [[float(n) for n in re.search(r"TURN = ([\d.]+)f?, FLAT = ([\d.]+)f?;", t).groups()] for t in (java, shader)]; self.assertEqual(numbers[0], numbers[1])
+
     def test_every_launcher_theme_exists_in_the_menu(self):
         java = (SOURCES / "common/java/suffer/menu/Theme.java").read_text(encoding="utf-8"); self.assertEqual(set(re.findall(r'new Theme\("(\w+)"', java)), set(THEME_IDS))
 
@@ -133,13 +149,18 @@ class ShippedFilesTests(unittest.TestCase):
 
 class SettingTests(WindowTest):
     def test_on_by_default_and_never_broken_by_a_damaged_file(self):
-        self.assertTrue(Settings().ingame_menu); f = self.tmp / "s.json"
-        for raw, want in ((False, False), (True, True), ("yes", True), (None, True), (0, True)): f.write_text(json.dumps({"ingame_menu": raw}), encoding="utf-8"); self.assertIs(Settings.load(f).ingame_menu, want, raw)
-        self.assertNotIn("ingame_menu", SETTINGS_KEYS)
+        for name in ("ingame_menu", "ingame_opening"):
+            self.assertTrue(getattr(Settings(), name)); f = self.tmp / "s.json"
+            for raw, want in ((False, False), (True, True), ("yes", True), (None, True), (0, True)): f.write_text(json.dumps({name: raw}), encoding="utf-8"); self.assertIs(getattr(Settings.load(f), name), want, raw)
+            self.assertNotIn(name, SETTINGS_KEYS)
 
     def test_switch_on_the_appearance_page(self):
         w = self.window(); w.go(PAGE_SETTINGS); p = w.pages[PAGE_SETTINGS]; p.show_section("Appearance"); pump(); self.assertTrue(p.ingame.isChecked()); self.assertTrue(p.ingame.isVisible()); p.ingame.click(); self.assertFalse(self.saved()["ingame_menu"])
         self.ctx.settings.ingame_menu = True; self.ctx.apply_settings(); self.assertTrue(p.ingame.isChecked())
+
+    def test_switch_of_the_opening_scene(self):
+        w = self.window(); w.go(PAGE_SETTINGS); p = w.pages[PAGE_SETTINGS]; p.show_section("Appearance"); pump(); self.assertTrue(p.opening.isChecked()); self.assertTrue(p.opening.isEnabled()); p.opening.click(); self.assertFalse(self.saved()["ingame_opening"]); self.assertTrue(self.saved()["ingame_menu"])
+        p.ingame.click(); self.assertFalse(p.opening.isEnabled(), "without the menu there is no scene"); p.ingame.click(); self.assertTrue(p.opening.isEnabled()); self.assertFalse(p.opening.isChecked())
 
     def test_home_shows_which_menu_a_profile_opens_with(self):
         w = self.window(0); home = w.pages[PAGE_HOME]; f, v = Instance("Space", "26.3", "Fabric"), Instance("Plain", "26.3", "Vanilla"); self.ctx.add_instance(f); self.ctx.add_instance(v)

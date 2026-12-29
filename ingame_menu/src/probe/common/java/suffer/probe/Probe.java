@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -14,6 +15,8 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.server.packs.resources.ReloadInstance;
+import net.minecraft.util.Util;
 
 /**
  * Plays a small script in the running game and leaves pictures and measurements. Only used by tests, never part of the launcher.
@@ -25,7 +28,7 @@ public final class Probe implements ClientModInitializer {
     private static final Path OUT = Path.of(System.getProperty("suffer.probe.out", "probe"));
     private static int at;
     private static double since = -1, x = .5, y = .5, fromX, fromY;
-    private static long before, cpu, began;
+    private static long before, cpu, began, ready;
     private static boolean busy;                    // some buttons draw frames while they work
     private static final List<Float> FRAMES = new ArrayList<>();
     private static Film film;
@@ -171,6 +174,15 @@ public final class Probe implements ClientModInitializer {
                     (cpu() - cpu) * 100.0 / (now - began), (r.totalMemory() - r.freeMemory()) >> 20, mc.getWindow().getGuiScale(), mc.getWindow().getWidth(), mc.getWindow().getHeight()));
                 return true;
             }
+            case "loaded" -> {                              // the start of the game: when everything was loaded, when the menu came, how smooth it was
+                if (first) FRAMES.clear();
+                if (ready == 0 && Hand.loaded(mc)) ready = ManagementFactory.getRuntimeMXBean().getUptime();
+                if (!(Hand.screen(mc) != null && Hand.free(mc))) return false;
+                List<Float> f = new ArrayList<>(FRAMES.subList(1, FRAMES.size()));
+                f.sort(null);
+                say(String.format(java.util.Locale.ROOT, "start: loaded after %.1f s, menu after %.1f s, %d frames, median %.1f ms, p90 %.1f ms, longest %.0f ms", ready / 1e3, ManagementFactory.getRuntimeMXBean().getUptime() / 1e3, f.size(), f.get(f.size() / 2), f.get((int) (f.size() * .9)), f.get(f.size() - 1)));
+                return true;
+            }
             case "reload" -> {
                 if (first) mc.reloadResourcePacks();
                 return t > 1 && Hand.free(mc) || fail(t, 40, "the resource packs were not reloaded");
@@ -187,6 +199,13 @@ public final class Probe implements ClientModInitializer {
                 if (n < Integer.parseInt(s[1]) && suffer.menu.SufferMenu.on()) return fail(t, 10, "the video did not go on");
                 glass.clear();
                 say(n + " images damaged, menu " + (suffer.menu.SufferMenu.on() ? "on" : "off"));
+                return true;
+            }
+            case "opening" -> {                             // the opening of the game once more, as if loading took so many seconds
+                var introduced = Class.forName("suffer.menu.TitleMenu").getDeclaredField("introduced");
+                introduced.setAccessible(true);
+                introduced.setBoolean(null, false);
+                Hand.opening(mc, new Loading(Float.parseFloat(s[1])));
                 return true;
             }
             case "quit" -> {
@@ -237,5 +256,33 @@ public final class Probe implements ClientModInitializer {
         var f = c.getDeclaredField(name);
         f.setAccessible(true);
         return f.get(of);
+    }
+
+    /** Pretends to load for some seconds of the game's clock. */
+    private static final class Loading implements ReloadInstance {
+        private final long start = Util.getNanos();
+        private final float seconds;
+
+        Loading(float seconds) {
+            this.seconds = seconds;
+        }
+
+        @Override
+        public CompletableFuture<?> done() {
+            return isDone() ? CompletableFuture.completedFuture(null) : new CompletableFuture<>();
+        }
+
+        @Override
+        public float getActualProgress() {
+            return Math.min(1, (Util.getNanos() - start) / 1e9f / seconds);
+        }
+
+        @Override
+        public boolean isDone() {
+            return getActualProgress() >= 1;
+        }
+
+        @Override
+        public void checkExceptions() {}
     }
 }

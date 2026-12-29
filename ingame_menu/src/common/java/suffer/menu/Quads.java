@@ -7,8 +7,11 @@ import org.joml.Matrix3x2f;
 
 /** Any number of quads that are drawn in one go. */
 public final class Quads {
-    /** The ways the menu draws: the video, light that is added to the picture, shapes from distance fields, glass over the video, glass over a world. */
-    public enum Look { VIDEO, GLOW, INK, GLASS, GLASS_PLAIN }
+    /**
+     * The ways the menu draws: the video, light that is added to the picture, shapes from distance fields, glass over the video, glass over a world; and for the
+     * opening: the hole of the video as a small ball, the logo that is swallowed, Minecraft's pixel pictures.
+     */
+    public enum Look { VIDEO, GLOW, INK, GLASS, GLASS_PLAIN, ORB, LOGO, SKIN }
 
     private static final int F = 5, I = 4;
     private final Look look;
@@ -83,7 +86,7 @@ public final class Quads {
     }
 
     public void write(VertexConsumer c) {
-        boolean ink = look == Look.INK, glass = look == Look.GLASS || look == Look.GLASS_PLAIN;
+        boolean ink = look == Look.INK, glass = look == Look.GLASS || look == Look.GLASS_PLAIN || look == Look.ORB || look == Look.LOGO;
         for (int k = 0, a = 0, b = 0; k < n; k++, a += F, b += I) {
             c.addVertex(f[a], f[a + 1], f[a + 2]).setColor(i[b]).setUv(f[a + 3], f[a + 4]);
             if (glass) c.setUv1(i[b + 1] & 0xFFFF, i[b + 1] >>> 16);

@@ -5,6 +5,7 @@
   "client": [
     "GuiGraphicsExtractorMixin",
     "GuiMixin",
+    "LoadingAccess",
     "MouseHandlerMixin",
     "RenderSystemMixin",
     "ScreenAccess",

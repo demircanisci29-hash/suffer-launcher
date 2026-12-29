@@ -151,7 +151,7 @@ class AppContext(QObject):
         jvm = inst.jvm_args or st.jvm_args
         menu = ingame.menu_for(inst.mc_version, inst.loader)
         if menu and st.ingame_menu:
-            jvm = ingame.start_arguments(menu, st.theme, self.instance_dir(inst) / "mods", jvm)
+            jvm = ingame.start_arguments(menu, st.theme, self.instance_dir(inst) / "mods", jvm, st.ingame_opening)
         return LaunchConfig(root=Path(st.game_dir), java_path=st.java_path, ram_max_mb=inst.ram_mb or st.ram_mb,
                             ram_min_mb=inst.ram_min_mb or st.ram_min_mb, jvm_args=jvm,
                             limit_kbps=st.download_limit_kbps, workers=max(1, st.download_workers),

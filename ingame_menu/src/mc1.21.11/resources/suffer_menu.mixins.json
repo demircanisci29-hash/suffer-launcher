@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "GuiGraphicsMixin",
+    "LoadingAccess",
     "MinecraftMixin",
     "MouseHandlerMixin",
     "ScreenAccess",

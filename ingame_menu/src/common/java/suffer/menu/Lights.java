@@ -34,7 +34,7 @@ final class Lights {
         return n;
     }
 
-    private boolean add(float px, float py, float ax, float ay, float s, float p, float h) {
+    boolean add(float px, float py, float ax, float ay, float s, float p, float h) {
         if (n == MAX) return false;
         x[n] = px;
         y[n] = py;
@@ -224,14 +224,14 @@ final class Lights {
         }
     }
 
-    private static void strip(Quads q, float ax, float ay, float aw, int ac, float bx, float by, float bw, int bc, float nx, float ny) {
+    static void strip(Quads q, float ax, float ay, float aw, int ac, float bx, float by, float bw, int bc, float nx, float ny) {
         q.vertex(ax + nx * aw, ay + ny * aw, 0, 1, ac);
         q.vertex(ax - nx * aw, ay - ny * aw, 0, -1, ac);
         q.vertex(bx - nx * bw, by - ny * bw, 0, -1, bc);
         q.vertex(bx + nx * bw, by + ny * bw, 0, 1, bc);
     }
 
-    private static void spot(Quads q, float cx, float cy, float r, int rgb, float a) {
+    static void spot(Quads q, float cx, float cy, float r, int rgb, float a) {
         int c = Paint.alpha(rgb, a);
         q.vertex(cx - r, cy - r, -1, -1, c);
         q.vertex(cx - r, cy + r, -1, 1, c);
@@ -254,7 +254,7 @@ final class Lights {
         }
     }
 
-    private static void arc(Quads q, float cx, float cy, float r, float w, float from, float to, int parts, int rgb, float a, boolean fade) {
+    static void arc(Quads q, float cx, float cy, float r, float w, float from, float to, int parts, int rgb, float a, boolean fade) {
         float px = 0, py = 0, pc = 0, ps = 0;
         int last = 0;
         for (int k = 0; k <= parts; k++) {
