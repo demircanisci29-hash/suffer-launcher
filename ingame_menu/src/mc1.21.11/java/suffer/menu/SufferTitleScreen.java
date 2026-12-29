@@ -35,6 +35,7 @@ public final class SufferTitleScreen extends TitleScreen {
         if (SufferMenu.on()) {
             try {
                 menu.paint((Canvas) g, mx, my, partial);
+                original = false;
                 return;
             } catch (Throwable t) {
                 SufferMenu.failed("The title screen", t);

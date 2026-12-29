@@ -16,12 +16,16 @@ import org.lwjgl.system.MemoryUtil;
 final class Video {
     private static final int SMALL_W = 100, SMALL_H = 56;
 
-    private record Image(int number, ByteBuffer pixels, ByteBuffer small) {}
+    private static final int PATIENCE = 20;
+
+    private record Image(int number, ByteBuffer pixels, byte[] small) {}
 
     final Film film;
     private final ArrayBlockingQueue<Image> ready = new ArrayBlockingQueue<>(3);
     private volatile Throwable problem;
+    private final ByteBuffer glass = MemoryUtil.memAlloc(SMALL_W * SMALL_H);
     private Tex a, b, blurred;
+    private int damaged;                // images in a row that could not be shown
     private int first = -1;             // number of the image in `a`; `b` holds the next one
     private boolean second;
     private double time;                // in images
@@ -36,7 +40,14 @@ final class Video {
 
     private void unpack() {
         try {
-            for (int i = 0; ; i = (i + 1) % film.count) ready.put(decode(i));
+            for (int i = 0, bad = 0; ; i = (i + 1) % film.count) {
+                try {
+                    ready.put(decode(i));
+                    bad = 0;
+                } catch (IOException e) {
+                    if (++bad > PATIENCE) throw e;
+                }
+            }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         } catch (Throwable t) {
@@ -54,7 +65,7 @@ final class Video {
     }
 
     /** Average of blocks, then a soft blur: this is what frosted glass shows. */
-    private static ByteBuffer shrink(ByteBuffer px, int w, int h) {
+    private static byte[] shrink(ByteBuffer px, int w, int h) {
         float[] s = new float[SMALL_W * SMALL_H], t = new float[s.length];
         for (int y = 0; y < SMALL_H; y++) {
             int y0 = y * h / SMALL_H, y1 = (y + 1) * h / SMALL_H;
@@ -73,9 +84,9 @@ final class Video {
             s = t;
             t = swap;
         }
-        ByteBuffer out = MemoryUtil.memAlloc(s.length);
-        for (float v : s) out.put((byte) Math.round(v));
-        return out.flip();
+        byte[] out = new byte[s.length];
+        for (int i = 0; i < out.length; i++) out[i] = (byte) Math.round(s[i]);
+        return out;
     }
 
     /** Render thread, once per frame. False until the first image is on the graphics card. */
@@ -84,10 +95,12 @@ final class Video {
         if (first < 0) {
             Image i = ready.poll();
             if (i == null) return false;
-            a = new Tex("video a", film.width, film.height, false);
-            b = new Tex("video b", film.width, film.height, false);
-            blurred = new Tex("video behind glass", SMALL_W, SMALL_H, false);
-            show(i, a);
+            if (a == null) {
+                a = new Tex("video a", film.width, film.height, false);
+                b = new Tex("video b", film.width, film.height, false);
+                blurred = new Tex("video behind glass", SMALL_W, SMALL_H, false);
+            }
+            if (!show(i, a)) return false;
             first = i.number;
             time = first;
         }
@@ -102,10 +115,7 @@ final class Video {
         }
         if (!second) {
             Image i = ready.poll();
-            if (i != null) {
-                show(i, b);
-                second = true;
-            }
+            if (i != null) second = show(i, b);
         }
         time = Math.min(time, first + (second ? .9999 : 0));             // the next image is not there yet: wait instead of skipping
         if (first >= film.count) {
@@ -115,11 +125,23 @@ final class Video {
         return true;
     }
 
-    private void show(Image i, Tex t) {
-        t.write(i.pixels);
-        blurred.write(i.small);
-        STBImage.stbi_image_free(i.pixels);
-        MemoryUtil.memFree(i.small);
+    /**
+     * Sends an image to the graphics card. One damaged image is left out, it is not worth losing the menu for: that has happened in a real game,
+     * where a buffer that was filled step by step had a wrong length. That is why `glass` is filled in one go and never moves its position.
+     */
+    private boolean show(Image i, Tex t) {
+        try {
+            t.write(i.pixels);
+            blurred.write(glass.put(0, i.small));
+            damaged = 0;
+            return true;
+        } catch (RuntimeException e) {
+            if (++damaged > PATIENCE) throw e;
+            if (damaged == 1) SufferMenu.LOG.warn("Image {} of the video was left out: {}", i.number, e.toString());
+            return false;
+        } finally {
+            STBImage.stbi_image_free(i.pixels);
+        }
     }
 
     float mix() {

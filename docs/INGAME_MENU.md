@@ -7,6 +7,8 @@ use the same glass, and the video wherever Minecraft shows its panorama.
 **Needs:** a Fabric instance with Minecraft **26.3** or **1.21.11**. Vanilla cannot load it, because Minecraft without a mod loader cannot be changed. Forge, NeoForge,
 Quilt and other versions start as before. No other mod is needed, not even Fabric API.
 
+**Which profile has it:** the Home page shows *Black hole menu* or *Original menu* next to the profile, and the launcher says so when a profile without it is started.
+
 **Switch:** Settings → Appearance → *Black hole menu in Minecraft* (on by default, valid from the next launch). **Colours** follow the launcher theme: Liquid Black Hole is purple,
 Blueshift blue, Redshift orange.
 
@@ -15,7 +17,8 @@ The mod only draws. The title screen is still Minecraft's own (`SufferTitleScree
 credits behind the copyright line work as always. All other menus keep their content; only the pictures of buttons, sliders and text fields are replaced.
 Minecraft's own setting for the blur behind menus still applies.
 
-If anything goes wrong while drawing (driver, another mod, a missing file), the error is written to the game log and Minecraft's own menu takes over until the next start.
+If anything goes wrong while drawing (driver, another mod, a missing file), the error is written to the game log and Minecraft's own menu takes over. After ten seconds this menu tries again, at
+most twice; then Minecraft's own menu stays until the next start. A single damaged image of the video is only left out.
 If the game does crash with the menu involved, the launcher's crash report says how to switch it off.
 
 ## How it gets into the game
@@ -63,10 +66,17 @@ Windows 11, RTX 3050 6 GB Laptop, 8 GB RAM, Fabric Loader 0.20.1, the jars of `a
 | With other mods | Sodium, Iris, Litematica, Litematica Printer, Controlify, Hotwire, MaLiLib, YACL, Fabric API | Mod Menu, ReplayMod, ClickCrystals, In-Game Account Switcher, Reimagined Intro, YACL, Cloth Config, Placeholder API, Fabric API |
 | OpenGL / Vulkan | yes / yes | yes / does not exist |
 | Reloading resource packs, return to Minecraft's own menu after an error | yes | yes |
+| Five damaged images of the video in a row are left out, the menu stays | yes | yes |
+| After 21 of them Minecraft's own menu, ten seconds later this one again | yes | yes |
+| Long run: menu, into a world, back to the menu | 5 minutes, two rounds, with the mods above | 1 minute, one round; 100 seconds in the menus |
 | Window | 1280 x 720, 1920 x 1080 | 854 x 480, 1280 x 720, 1920 x 1055 |
 
 At 1920 x 1080 (26.3, OpenGL) the title screen ran at 60 frames per second: median 16.7 ms, 99 % below 17.5 ms, longest 17.7 ms, the same as Minecraft's own title screen on this computer.
 It used 52 to 57 % of one processor core instead of 48 %, and up to 81 % while the mouse was moved quickly. 1.21.11 had the same frame times with 60 % of one core. These numbers describe one computer; no frame rate is promised for others.
+
+**Seen once:** on 27 December 2026 version 1.0.0 lost the menu in a real game (26.3, on the "saving world" screen): the small blurred picture of the video had a buffer of 31 instead of 5600 bytes.
+The cause was not found. The same code was repeated about 370,000 times inside the game and with other Java settings without a wrong result. Since 1.0.1 this picture no longer uses a buffer
+that counts its own position, and one bad picture is left out instead of ending the menu.
 
 **Not checked:** other graphics cards and drivers, Linux and macOS, a screen reader, every mod that changes menus. A mod that replaces the title screen completely wins; then only the
 other menus have the new look.

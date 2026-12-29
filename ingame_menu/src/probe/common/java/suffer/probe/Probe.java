@@ -2,6 +2,7 @@ package suffer.probe;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import java.lang.management.ManagementFactory;
+import java.nio.ByteBuffer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -178,6 +179,16 @@ public final class Probe implements ClientModInitializer {
                 suffer.menu.SufferMenu.failed("A test", new IllegalStateException("on purpose"));
                 return true;
             }
+            case "damage" -> {                              // the next images of the video get the fault that was seen in a real game: a buffer of 31 bytes
+                Object video = hidden(suffer.menu.Backdrop.class, "video", null);
+                ByteBuffer glass = (ByteBuffer) hidden(video.getClass(), "glass", video);
+                if (first) glass.limit(31);
+                int n = (int) hidden(video.getClass(), "damaged", video);
+                if (n < Integer.parseInt(s[1]) && suffer.menu.SufferMenu.on()) return fail(t, 10, "the video did not go on");
+                glass.clear();
+                say(n + " images damaged, menu " + (suffer.menu.SufferMenu.on() ? "on" : "off"));
+                return true;
+            }
             case "quit" -> {
                 say("done");
                 mc.stop();
@@ -220,5 +231,11 @@ public final class Probe implements ClientModInitializer {
         } catch (Exception e) {
             say("ERROR cannot save " + file + ": " + e);
         }
+    }
+
+    private static Object hidden(Class<?> c, String name, Object of) throws ReflectiveOperationException {
+        var f = c.getDeclaredField(name);
+        f.setAccessible(true);
+        return f.get(of);
     }
 }
