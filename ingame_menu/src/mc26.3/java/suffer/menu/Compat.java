@@ -9,8 +9,12 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.PlayerSkin;
 
 /** The few calls that are named differently in the supported Minecraft versions. Every version has a class of this name. */
@@ -19,6 +23,11 @@ public final class Compat {
 
     public static Screen screen() {
         return Minecraft.getInstance().gui.screen();
+    }
+
+    /** Is the title screen the first menu? */
+    static boolean title() {
+        return screen() instanceof TitleScreen;
     }
 
     static void show(Canvas g, Renderable r, int mx, int my, float partial) {
@@ -49,5 +58,40 @@ public final class Compat {
     /** Is one of the keys held down that people press when they do not want to wait? */
     static boolean hurry() {
         return InputConstants.isKeyDown(InputConstants.KEY_SPACE) || InputConstants.isKeyDown(InputConstants.KEY_ESCAPE) || InputConstants.isKeyDown(InputConstants.KEY_RETURN);
+    }
+
+    /** The game's own clock. */
+    static long now() {
+        return Util.getNanos();
+    }
+
+    /** The pointer in GUI pixels. */
+    static float mouseX() {
+        Minecraft mc = Minecraft.getInstance();
+        return (float) mc.mouseHandler.getScaledXPos(mc.getWindow());
+    }
+
+    static float mouseY() {
+        Minecraft mc = Minecraft.getInstance();
+        return (float) mc.mouseHandler.getScaledYPos(mc.getWindow());
+    }
+
+    /** One pixel of the screen in GUI pixels. */
+    static float pixel() {
+        return 1f / Minecraft.getInstance().getWindow().getGuiScale();
+    }
+
+    /** The player's own settings: no bright flashes, and how strongly effects may shake the picture. */
+    static boolean calm() {
+        return Minecraft.getInstance().options.hideLightningFlash().get();
+    }
+
+    static float effects() {
+        return Minecraft.getInstance().options.screenEffectScale().get().floatValue();
+    }
+
+    /** One of Minecraft's own sounds. */
+    static void sound(String id, float pitch, float volume) {
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace(id)), pitch, volume));
     }
 }

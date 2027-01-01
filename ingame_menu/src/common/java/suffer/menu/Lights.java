@@ -30,6 +30,12 @@ final class Lights {
         return energy;
     }
 
+    /** The picture has changed completely: nothing of the old one is left. */
+    void clear() {
+        n = 0;
+        java.util.Arrays.fill(flarePower, 0);
+    }
+
     int count() {
         return n;
     }

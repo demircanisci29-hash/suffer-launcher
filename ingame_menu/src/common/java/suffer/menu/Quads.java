@@ -9,9 +9,9 @@ import org.joml.Matrix3x2f;
 public final class Quads {
     /**
      * The ways the menu draws: the video, light that is added to the picture, shapes from distance fields, glass over the video, glass over a world; and for the
-     * opening: the hole of the video as a small ball, the logo that is swallowed, Minecraft's pixel pictures.
+     * opening: the hole of the video as a small ball, the logo that is swallowed, Minecraft's pixel pictures, the look of a film.
      */
-    public enum Look { VIDEO, GLOW, INK, GLASS, GLASS_PLAIN, ORB, LOGO, SKIN }
+    public enum Look { VIDEO, GLOW, INK, GLASS, GLASS_PLAIN, ORB, LOGO, SKIN, FILM }
 
     private static final int F = 5, I = 4;
     private final Look look;

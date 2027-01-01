@@ -29,6 +29,7 @@ final class Shaders {
         ALL.put(Quads.Look.ORB, base("orb", "orb", DefaultVertexFormat.NEW_ENTITY).withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA).withSampler("Sampler0").withSampler("Sampler1").withSampler("Sampler2").build());
         ALL.put(Quads.Look.LOGO, base("logo", "logo", DefaultVertexFormat.NEW_ENTITY).withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA).withSampler("Sampler0").build());
         ALL.put(Quads.Look.SKIN, base("skin", "skin", DefaultVertexFormat.POSITION_TEX_COLOR).withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA).withSampler("Sampler0").build());
+        ALL.put(Quads.Look.FILM, base("film", "film", DefaultVertexFormat.POSITION_TEX_COLOR).withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA).build());
     }
 
     private Shaders() {}

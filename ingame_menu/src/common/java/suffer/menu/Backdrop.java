@@ -3,7 +3,6 @@ package suffer.menu;
 import com.mojang.blaze3d.platform.Window;
 import java.nio.ByteBuffer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.Util;
 import org.lwjgl.system.MemoryUtil;
 
 /** The black hole behind every menu that is not opened inside a world: the video, the lights and where the hole is on the screen. */
@@ -23,13 +22,11 @@ public final class Backdrop {
         visible = false;
         if (!SufferMenu.on()) return;
         try {
-            Minecraft mc = Minecraft.getInstance();
-            long now = Util.getNanos();
+            long now = Compat.now();
             step = last == 0 ? 0 : Math.min((now - last) / 1e9f, .1f);
             last = now;
-            Window w = mc.getWindow();
-            mouseX = (float) mc.mouseHandler.getScaledXPos(w);
-            mouseY = (float) mc.mouseHandler.getScaledYPos(w);
+            mouseX = Compat.mouseX();
+            mouseY = Compat.mouseY();
             Widgets.frame();
             Opening.tidy();
         } catch (Throwable t) {

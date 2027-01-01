@@ -5,6 +5,6 @@ layout(std140) uniform Projection { mat4 ProjMat; };
 layout(location = 0) in vec3 Position;
 layout(location = 1) in vec2 UV0;
 layout(location = 2) in vec4 Color;
-layout(location = 0) out vec2 uv;
+layout(location = 0) out vec3 uv;
 layout(location = 1) out vec4 tint;
-void main() { gl_Position = ProjMat * ModelViewMat * vec4(Position.xy, 0.0, 1.0); uv = UV0; tint = Color; }
+void main() { gl_Position = ProjMat * ModelViewMat * vec4(Position.xy, 0.0, 1.0); uv = vec3(UV0, Position.z); tint = Color; }
