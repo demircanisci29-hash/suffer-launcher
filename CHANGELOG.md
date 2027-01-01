@@ -17,7 +17,7 @@
 - NeoForge for Minecraft 26.x was not found.
 - Menu inside Minecraft: a mod that paints buttons itself (MaceFlow) was visible through the buttons of the title screen and showed "?" for Turkish letters in the other menus; *Reimagined Intro* played a second intro
   after the opening. docs/INGAME_MENU.md.
-- 50 more tests.
+- 49 more tests.
 
 ## 0.4.1-dev (2026-12-29)
 ### Fixed
