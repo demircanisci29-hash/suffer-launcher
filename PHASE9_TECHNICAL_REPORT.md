@@ -89,10 +89,10 @@ If an installed file is in use (Windows locks the jars of a running game), the u
 | | |
 |---|---|
 | Phase 8 suite | 261 tests and `test_core.py`, a script that checks itself when it is imported; unchanged files |
-| New | 225 tests: design 17, components 38, background 36, window and pages 50, settings 7, cloud page 4 (against the real local cloud server), GPU 5, mod updates 29, in-game menu 31, Windows program and shortcut 8 |
-| Result | 486 tests: 462 passed, 20 failed, 4 skipped. All 225 new tests pass |
+| New | 275 tests: design 17, components 38, background 36, window and pages 50, settings 7, cloud page 4 (against the real local cloud server), GPU 5, mods 58, in-game menu 36, resource pack 16, Windows program and shortcut 8 |
+| Result | 536 tests: 512 passed, 20 failed, 4 skipped. All 275 new tests pass |
 
-`python -m unittest discover -s tests -p "test_*.py"` needs about 3 minutes here and ends with `Ran 486 tests`, `failures=3, errors=17, skipped=9`:
+`python -m unittest discover -s tests -p "test_*.py"` needs about 3 minutes here and ends with `Ran 536 tests`, `failures=3, errors=17, skipped=9`:
 these are the 20 failures explained below, the 4 skipped tests and the 5 GPU tests, which only run on request.
 
 The 4 skipped tests are marked in the project itself as not for Windows (they need POSIX shell scripts).

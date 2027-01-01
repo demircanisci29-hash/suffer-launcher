@@ -33,6 +33,7 @@ every pixel of the window, so they are sharp up to GUI scale 4. Raise `DRAWN` in
 ## Checked in the real game
 Windows 11, RTX 3050 Laptop: every window of the table above except barrel, blast furnace, smoker and dropper (they use the same pictures or the same layout as others) was opened in 26.3 and in 1.21.11,
 with real blocks and things in the slots, at 1280 x 720 and GUI scale 3. No error about a picture or a shader in the game's log. All file names, sizes and proportions were compared with those of both versions.
-CHECKED_WITH_MODS
+Also with the nine mods of a real 26.3 profile (Sodium, Iris, Controlify …) and the 48 of a real 1.21.11 profile (Sodium, Litematica, Axiom, MaceFlow, Simple Voice Chat …): inventory, chest, furnace, hot bar and pause
+menu as above; MaceFlow draws its own hot bar. Without a loader (1.21.11) the game loaded the pack without an error; no pictures were taken there.
 
 **Not checked:** other graphics cards, a shader pack of Iris, other resource packs that change the same windows (the pack is put above them), mods with windows of their own (they keep their look).

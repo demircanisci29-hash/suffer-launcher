@@ -14,7 +14,7 @@ import requests
 from PySide6.QtCore import Qt, QTimer
 
 from . import __version__
-from .core import ingame
+from .core import gamepack, ingame
 from .paths import BLACKHOLE_VIDEO_DIR, ROOT
 
 
@@ -54,6 +54,7 @@ def run(app, win, args: list[str]) -> int:
         check("Requests is incomplete", requests.compat.chardet and requests.compat.chardet.detect("ığş çöü".encode())["encoding"])
         out["ingame"] = ingame.versions()
         check("the menu for Minecraft is missing", len(out["ingame"]) >= 2)
+        check("the resource pack is missing", gamepack.SOURCE.is_file() and len(gamepack.build(win.ctx.settings.theme)) > 1_000_000)
         win.ctx.secret_store.set("self-test", "x")
         check("secrets cannot be stored", win.ctx.secret_store.get("self-test") == "x")
         win.ctx.secret_store.delete("self-test")

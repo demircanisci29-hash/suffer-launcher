@@ -11,6 +11,7 @@ GitHub then builds `Suffer Launcher.exe` on a clean Windows computer (`.github/w
 ZIP file and its checksum. A tag with a hyphen becomes a pre-release. If the self-test fails, nothing is published; the picture of its window is kept with the workflow run.
 
 **In-game menu:** if `ingame_menu/` has changed, run `gradlew` there first; the finished files in `assets/ingame/` are part of the repository.
+The same goes for the resource pack: `python tools/make_texture_pack.py` writes `assets/packs/black-hole.zip` (docs/RESOURCE_PACK.md).
 
 **Signing:** the program is not signed, so Windows warns about it, and Smart App Control can block it. With a code signing certificate the place for `signtool` is in
 `tools/build_exe.py`, after PyInstaller and before the self-test.

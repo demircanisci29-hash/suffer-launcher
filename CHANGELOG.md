@@ -1,6 +1,6 @@
 # Changelog
 
-## Next version
+## 0.5.0-dev (not published yet)
 ### Added
 - **Opening scene in Minecraft** (Fabric with 26.3 or 1.21.11), a short film in place of the loading screen: Steve on an island in space, different camera positions while the game loads, then a kick in slow motion
   sends a small black hole into the Mojang logo. It swallows the logo, the island and Steve and becomes the background of the title screen. A click or the space bar hurries it. Settings → Appearance → *Opening scene in Minecraft*. docs/INGAME_MENU.md.
@@ -15,6 +15,9 @@
 ### Fixed
 - Mods page: no false alarms any more for MixinExtras (part of every loader), for libraries that a mod brings along inside its own file, and for files that are made for several loaders at once.
 - NeoForge for Minecraft 26.x was not found.
+- Menu inside Minecraft: a mod that paints buttons itself (MaceFlow) was visible through the buttons of the title screen and showed "?" for Turkish letters in the other menus; *Reimagined Intro* played a second intro
+  after the opening. docs/INGAME_MENU.md.
+- 50 more tests.
 
 ## 0.4.1-dev (2026-12-29)
 ### Fixed

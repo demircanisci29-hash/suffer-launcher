@@ -82,7 +82,8 @@ Windows 11, RTX 3050 6 GB Laptop, 8 GB RAM, Fabric Loader 0.20.1, the jars of `a
 | | 26.3 | 1.21.11 |
 |---|---|---|
 | Title, options, creating a world, pause menu in a world | yes | yes |
-| With other mods | Sodium, Iris, Litematica, Litematica Printer, Controlify, Hotwire, MaLiLib, YACL, Fabric API | Mod Menu, ReplayMod, ClickCrystals, In-Game Account Switcher, Reimagined Intro, YACL, Cloth Config, Placeholder API, Fabric API |
+| The opening from the first frame to the title screen; hurried by a click; an error in the middle, Minecraft's own loading screen takes over | yes | yes |
+| With other mods | Sodium, Iris, Litematica, Litematica Printer, Controlify, Hotwire, MaLiLib, YACL, Fabric API | the 48 mods of a real profile, among them Sodium, Litematica, Axiom, MaceFlow, Reimagined Intro, WalksyLib, Mod Menu, ReplayMod, ClickCrystals, In-Game Account Switcher, Simple Voice Chat, Fabric API |
 | OpenGL / Vulkan | yes / yes | yes / does not exist |
 | Reloading resource packs, return to Minecraft's own menu after an error | yes | yes |
 | Five damaged images of the video in a row are left out, the menu stays | yes | yes |
@@ -93,11 +94,13 @@ Windows 11, RTX 3050 6 GB Laptop, 8 GB RAM, Fabric Loader 0.20.1, the jars of `a
 At 1920 x 1080 (26.3, OpenGL) the title screen ran at 60 frames per second: median 16.7 ms, 99 % below 17.5 ms, longest 17.7 ms, the same as Minecraft's own title screen on this computer.
 It used 52 to 57 % of one processor core instead of 48 %, and up to 81 % while the mouse was moved quickly. 1.21.11 had the same frame times with 60 % of one core. These numbers describe one computer; no frame rate is promised for others.
 
+The opening at the same size (26.3): median 16.7 ms, 99 % below 17.9 ms, longest 33.6 ms, 43 to 45 % of one core. From the moment everything was loaded to the title screen it took 6.0 to 6.7 seconds.
+
 **Seen once:** on 27 December 2026 version 1.0.0 lost the menu in a real game (26.3, on the "saving world" screen): the small blurred picture of the video had a buffer of 31 instead of 5600 bytes.
 The cause was not found. The same code was repeated about 370,000 times inside the game and with other Java settings without a wrong result. Since 1.0.1 this picture no longer uses a buffer
 that counts its own position, and one bad picture is left out instead of ending the menu.
 
-**Not checked:** other graphics cards and drivers, Linux and macOS, a screen reader, every mod that changes menus. A mod that replaces the title screen completely wins; then only the
+**Not checked:** how the sounds of the opening are to the ear (the tests run without sound; the calls themselves cause no error), other graphics cards and drivers, Linux and macOS, a screen reader, every mod that changes menus. A mod that replaces the title screen completely wins; then only the
 other menus have the new look.
 
 ### The test tool
