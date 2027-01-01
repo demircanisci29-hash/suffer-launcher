@@ -4,8 +4,8 @@
 2. Run the tests (README).
 3. Commit, tag and push:
 
-       git tag v0.4.1-dev
-       git push origin main v0.4.1-dev
+       git tag v0.5.0-dev
+       git push origin main v0.5.0-dev
 
 GitHub then builds `Suffer Launcher.exe` on a clean Windows computer (`.github/workflows/windows.yml`), starts it with `--self-test`, creates the release if it does not exist yet and adds the
 ZIP file and its checksum. A tag with a hyphen becomes a pre-release. If the self-test fails, nothing is published; the picture of its window is kept with the workflow run.

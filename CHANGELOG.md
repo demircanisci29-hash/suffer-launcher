@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.0-dev (not published yet)
+## 0.5.0-dev (2027-01-01)
 ### Added
 - **Opening scene in Minecraft** (Fabric with 26.3 or 1.21.11), a short film in place of the loading screen: Steve on an island in space, different camera positions while the game loads, then a kick in slow motion
   sends a small black hole into the Mojang logo. It swallows the logo, the island and Steve and becomes the background of the title screen. A click or the space bar hurries it. Settings → Appearance → *Opening scene in Minecraft*. docs/INGAME_MENU.md.

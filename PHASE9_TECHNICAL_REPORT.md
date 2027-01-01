@@ -140,7 +140,7 @@ Minecraft and Fabric (750 MB) and started the game, which loaded the in-game men
 * The program is not signed. On the test computer Smart App Control was on: it allowed two builds of the folder version and blocked a third, and blocked the single exe file that was tried first.
   That is why there is no single file, and why the README explains how to run the launcher from its source code.
 
-This is a development version (`0.4.1-dev`): the interface was tested as described above, but it is not claimed to be production-ready.
+This is a development version (`0.5.0-dev`): the interface was tested as described above, but it is not claimed to be production-ready.
 
 ## 9. Acceptance criteria
 

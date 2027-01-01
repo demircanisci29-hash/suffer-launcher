@@ -31,6 +31,8 @@ ipliğe dönüşür ve içine düşer; deliğin halkası o noktada parlar. Tıkl
 omzunun üstünden ve önden gösterir. Her şey hazır olunca ağır çekimde tekme atar; kara delik logoyu yutar, adayı parçalar, Steve'i de içine çeker ve büyüyüp ana menünün arka planı olur. Beklemek istemezsen
 tıkla ya da boşluk tuşuna bas.
 
+<div align="center"><img src="docs/media/game-film.webp" width="800" alt="Steve küçük kara deliğe tekme atıyor; delik Mojang logosunu ve adayı yutup ana menünün arka planı oluyor"></div>
+
 Düğmeler Minecraft'ın kendi düğmeleridir, yalnızca görünüşleri değişir. Başka modların eklediği düğmeler, ipuçları ve klavye kullanımı çalışmaya devam eder.
 
 | Ayarlar ve dünya kurma | Dünyanın içinde |
@@ -70,7 +72,7 @@ Her profilin (instance) kendi modları, dünyaları ve ayarları vardır. Yeni p
 NeoForge** ve **Quilt** seçilebilir, seçtiğin sürüm için o yükleyici yoksa pencere bunu hemen söyler. Sürüm ya da yükleyici değişince modlar da kendiliğinden o sürümün setine geçer. Vanilla iken eklediğin
 modlar, profile bir yükleyici seçince onunla birlikte gelir. Profiller çoğaltılabilir, yedeklenebilir, dışa ve içe aktarılabilir.
 
-<div align="center"><img src="docs/media/launcher-new-instance.webp" width="800" alt="Yeni profil oluşturma penceresi"></div>
+<div align="center"><img src="docs/media/launcher-new-instance.webp" width="800" alt="Yeni profil penceresinde Minecraft sürümlerinin listesi açık"></div>
 
 ### Mod mağazası
 Modrinth'te arama yapar, seçili profile uyan modları gösterir ve gereken diğer modlarla birlikte kurar. Kurulu modların güncellemelerini bulur, uyumsuzlukları bildirir. CurseForge da
@@ -110,7 +112,7 @@ Dünyaları tek tıkla yedekler, geri yükler ve taşır; geri yüklerken o anki
 
 ## İndirme ve kurulum
 
-1. [Releases](https://github.com/demircanisci29-hash/suffer-launcher/releases) sayfasından `Suffer-Launcher-0.4.1-dev-win64.zip` dosyasını indir.
+1. [Releases](https://github.com/demircanisci29-hash/suffer-launcher/releases) sayfasından `Suffer-Launcher-0.5.0-dev-win64.zip` dosyasını indir.
 2. Zip'i bir klasöre çıkar (dosyaların hepsi birlikte kalmalı).
 3. Klasördeki **Suffer Launcher.exe** dosyasını aç.
 
@@ -184,7 +186,7 @@ tests/                    otomatik testler
 
 ## Durum
 
-Bu bir **geliştirme sürümü** (0.4.1-dev). Günlük kullanımda Windows 11, Vanilla ve Fabric denendi. Henüz gerçek koşullarda denenmeyenler: Microsoft girişi (onaylı bir uygulama kimliği
+Bu bir **geliştirme sürümü** (0.5.0-dev). Günlük kullanımda Windows 11, Vanilla ve Fabric denendi. Henüz gerçek koşullarda denenmeyenler: Microsoft girişi (onaylı bir uygulama kimliği
 ister), CurseForge, Forge/NeoForge/Quilt kurulumu, Windows 10. Linux ve macOS denenmedi. 535 otomatik testin 511'i Windows'ta geçiyor; 20'si Linux'a göre yazıldığı için başarısız,
 4'ü bu yüzden atlanıyor ([ayrıntılar](PHASE9_TECHNICAL_REPORT.md#5-tests)).
 
