@@ -4,9 +4,10 @@ When the game opens, its title screen is the black hole of the launcher: a video
 swallowed by the hole, glass buttons, a word mark and a short opening. The other menus (options, worlds, servers, creating a world, the pause menu)
 use the same glass, and the video wherever Minecraft shows its panorama.
 
-**The opening.** In place of Minecraft's loading screen Steve stands on a small island and plays with a small black hole while the game loads; the thread of light at the bottom shows how far it is.
-As soon as everything is ready he kicks the hole into the Mojang logo. It swallows the logo, then Steve and the island, and grows into the background of the title screen. After loading this takes
-about four seconds, two more than Minecraft's own fade; a click, the space bar, Enter or Escape hurries it. Later loading screens (new resource packs) stay Minecraft's own.
+**The opening** is a short film in place of Minecraft's loading screen. Steve stands on an island in space, a small black hole at his feet and the Mojang logo in front of him. While the game loads, the camera
+shows him from far away, over his shoulder and from the front; a thread of light in the lower bar shows how far it is. As soon as everything is ready he kicks the hole, in slow motion. The camera follows it to the
+logo; the hole swallows the logo, tears up the island, swallows Steve and grows into the background of the title screen. After loading this takes about six seconds, four more than Minecraft's own fade; a
+click, the space bar, Enter or Escape hurries it. Later loading screens (new resource packs) stay Minecraft's own.
 
 **Needs:** a Fabric instance with Minecraft **26.3** or **1.21.11**. Vanilla cannot load it, because Minecraft without a mod loader cannot be changed. Forge, NeoForge,
 Quilt and other versions start as before. No other mod is needed, not even Fabric API.
@@ -22,7 +23,7 @@ credits behind the copyright line work as always. All other menus keep their con
 Minecraft's own setting for the blur behind menus still applies.
 
 The same goes for the opening (`OpeningOverlay` extends `LoadingOverlay`): what is loaded, and what happens afterwards, is decided by Minecraft's own code, only the picture is another. The Mojang logo, Steve's
-skin and the blocks are read from the game that is running; no picture of Mojang is part of this project. The sounds are Minecraft's too and follow its volume settings. With *Hide Lightning Flashes* the flashes are weaker.
+skin and the blocks are read from the game that is running; no picture of Mojang is part of this project. The sounds are Minecraft's too and follow its volume settings. With *Hide Lightning Flashes* the flashes are weaker, and *Distortion Effects* decides how much the camera shakes.
 
 If anything goes wrong while drawing (driver, another mod, a missing file), the error is written to the game log and Minecraft's own menu takes over. After ten seconds this menu tries again, at
 most twice; then Minecraft's own menu stays until the next start. A single damaged image of the video is only left out.
@@ -55,9 +56,11 @@ The letters come from Roboto (Apache License 2.0; `ingame_menu/art/LICENSE-Robot
 and stops by itself in a world. The graphics card blends neighbouring images, so the movement is as smooth as the frame rate, and adds the colours.
 Every image also carries the place and size of the hole; that is where the light goes.
 
-**The opening** needs no second film: the ball is the hole of the same video, drawn small (`orb.fsh`), so at the end it can simply grow until it fills the screen. `Opening.java` is the course of events, `Figure.java`
-Steve and his island: boxes with Minecraft's skin, lit by the hole wherever it is. `Pull.java` is the movement with which things fall in. Every corner of Steve and the island is moved by it; for the logo `logo.fsh` does the same
-backwards for every pixel. The numbers in both files must be the same; a test compares them.
+**The opening** is calculated while it runs, nothing of it is recorded. `Opening.java` is the script: shots, cuts, movements, sounds. `Eye.java` is the camera and `Stage.java` what stands in front of it: the island, grass in the wind and
+Steve, all of them boxes and flat pictures that are divided into small pieces, lit at every corner and sorted by distance. They are drawn through the same interface as the rest of the menu, so no part of Minecraft's world renderer is needed
+while the game is still loading. The ball is the hole of the menu's video, drawn small (`orb.fsh`), which is why it can simply grow until it fills the screen. `film.fsh` adds the bars, dark corners and a little grain.
+`Pull.java` is the movement with which things fall in. Every corner of Steve and the island is moved by it; for the logo `logo.fsh` does the same backwards for every pixel. The numbers in both files must be the same; a test
+compares them.
 
 ## Building
     cd ingame_menu

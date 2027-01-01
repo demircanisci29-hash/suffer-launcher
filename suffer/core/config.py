@@ -53,7 +53,7 @@ class Settings:
     glass_intensity: int = 100            # percent
     performance_mode: str = "quality"     # quality | balanced | low
     ingame_menu: bool = True              # the black hole menu inside Minecraft (core/ingame.py)
-    ingame_opening: bool = True           # and its opening scene in place of the loading screen: Steve kicks the black hole into the Mojang logo
+    ingame_opening: bool = True           # and its short film in place of the loading screen: Steve kicks a black hole into the Mojang logo
 
     from_older_version = False             # see load()
 

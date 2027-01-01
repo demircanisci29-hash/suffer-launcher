@@ -155,7 +155,7 @@ class SettingsPage(Page):
         self.ingame = LiquidGlassToggle(s.ingame_menu); self.ingame.toggled.connect(lambda on: self._set("ingame_menu", on))
         g.addLayout(row("Black hole menu in Minecraft", f"The game's own menus get the black hole, the pointer light and this glass. Needs {ingame.needs()}.", self.ingame))
         self.opening = LiquidGlassToggle(s.ingame_opening); self.opening.toggled.connect(lambda on: self._set("ingame_opening", on))
-        g.addLayout(row("Opening scene in Minecraft", "While the game loads, Steve plays with a small black hole. Then he kicks it into the Mojang logo, and it swallows everything and becomes the menu. A click or the space bar hurries it.", self.opening))
+        g.addLayout(row("Opening scene in Minecraft", "A short film instead of the loading screen: Steve kicks a small black hole into the Mojang logo, it swallows everything and becomes the menu. A click or the space bar hurries it.", self.opening))
 
         b = self._panel(v, "Background")
         self.video = LiquidGlassToggle(s.background == "video"); self.video.toggled.connect(self._video_changed)

@@ -27,8 +27,9 @@ Aynı kara delik oyunun içinde de var: Minecraft'ın ana menüsü olur ve faren
 Oyunu launcher'dan başlatınca Minecraft'ın ana menüsü kara deliğe dönüşür. Arkada bir video döner. Fareyi oynattıkça imleçten ışıklar çıkar, deliğe yaklaştıkça hızlanıp
 ipliğe dönüşür ve içine düşer; deliğin halkası o noktada parlar. Tıklayınca da ışık saçılır.
 
-**Açılış sahnesi:** Oyun yüklenirken Mojang ekranının yerinde Steve küçük bir kara deliği top gibi sektirir. Her şey hazır olunca topa tekme atar; kara delik Mojang logosunu, sonra Steve'i ve adasını yutar,
-büyüyüp ana menünün arka planı olur. Beklemek istemezsen tıkla ya da boşluk tuşuna bas.
+**Sinematik açılış:** Mojang ekranının yerinde kısa bir film var. Steve uzayda süzülen bir adada durur, ayağının dibinde küçük bir kara delik, karşısında dev Mojang logosu. Oyun yüklenirken kamera onu uzaktan,
+omzunun üstünden ve önden gösterir. Her şey hazır olunca ağır çekimde tekme atar; kara delik logoyu yutar, adayı parçalar, Steve'i de içine çeker ve büyüyüp ana menünün arka planı olur. Beklemek istemezsen
+tıkla ya da boşluk tuşuna bas.
 
 Düğmeler Minecraft'ın kendi düğmeleridir, yalnızca görünüşleri değişir. Başka modların eklediği düğmeler, ipuçları ve klavye kullanımı çalışmaya devam eder.
 
