@@ -259,7 +259,7 @@ final class TitleMenu {
             ink.mark(g, MARK.charAt(k), x + 34 * (1 - p), y, size, Paint.alpha(Paint.mix(TEXT, Theme.active().accent(), .5f * (1 - p)), a), 0, 0);
             x += (ink.markWidth(MARK.charAt(k), 1) + gap) * size;
         }
-        String line = "MINECRAFT  " + SharedConstants.getCurrentVersion().name();
+        String line = "MINECRAFT  " + SharedConstants.getCurrentVersion().name() + "  ·  FABRIC";             // without mods it looks like Vanilla otherwise
         float s = 6.4f, p = Paint.out(shown(opening ? 1.35f : .1f, .7f)), w = ink.width(line, s, 0), track = Math.min(3.2f, (column - w) / (line.length() - 1));
         ink.text(g, line, left + .5f, markTop + markSize + 12.5f + 4 * (1 - p), s, Paint.alpha(QUIET, p * .95f), .02f, track);
     }

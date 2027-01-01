@@ -16,7 +16,7 @@ about = VSVersionInfo(ffi=FixedFileInfo(filevers=number, prodvers=number), kids=
 
 a = Analysis(
     [str(ROOT / "main.py")], pathex=[str(ROOT)], hookspath=[str(ROOT / "packaging" / "hooks")],
-    datas=[(str(ROOT / "assets" / "backgrounds" / "blackhole"), "assets/backgrounds/blackhole"), (str(ROOT / "assets" / "ingame"), "assets/ingame"),
+    datas=[(str(ROOT / "assets" / "backgrounds" / "blackhole"), "assets/backgrounds/blackhole"), (str(ROOT / "assets" / "ingame"), "assets/ingame"), (str(ROOT / "assets" / "packs"), "assets/packs"),
            (str(ROOT / "suffer" / "ui" / "liquid" / "BlackHoleScene.qml"), "suffer/ui/liquid"), (str(ROOT / "suffer" / "ui" / "liquid" / "BlackHoleCurve.frag.qsb"), "suffer/ui/liquid"),
            (str(WORK / "licenses"), "licenses")],
     excludes=["tkinter", "unittest", "pydoc", "numpy", "PIL", "cv2", "cryptography", "OpenSSL", "win32api", "win32con", "win32evtlog", "win32evtlogutil", "winerror", "PySide6.QtMultimediaWidgets"])

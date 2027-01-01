@@ -12,7 +12,7 @@ class RecipeTests(unittest.TestCase):
     def test_every_file_the_program_reads_is_packed(self):
         """New data files next to the code or in the asset folders must be added to the recipe."""
         for f in (p for p in (ROOT / "suffer").rglob("*") if p.is_file() and p.suffix not in (".py", ".pyc", ".frag")): self.assertIn(f'"{f.name}"', SPEC, f"{f.relative_to(ROOT)} is missing in the program")
-        for folder in ('"backgrounds" / "blackhole"', '"ingame"'): self.assertIn(f'(str(ROOT / "assets" / {folder}), ', SPEC)
+        for folder in ('"backgrounds" / "blackhole"', '"ingame"', '"packs"'): self.assertIn(f'(str(ROOT / "assets" / {folder}), ', SPEC)
 
     def test_recipe_and_requirements(self):
         self.assertRegex(__version__, r"^\d+\.\d+\.\d+(-\w+)?$"); pinned = (ROOT / "packaging" / "requirements-build.txt").read_text(encoding="utf-8"); names = {re.split(r"[<>=]", x)[0].strip().lower() for x in (ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")}

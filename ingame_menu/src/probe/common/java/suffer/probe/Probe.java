@@ -13,10 +13,27 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.ReloadInstance;
 import net.minecraft.util.Util;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.HasCustomInventoryScreen;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.trading.Merchant;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Plays a small script in the running game and leaves pictures and measurements. Only used by tests, never part of the launcher.
@@ -32,7 +49,7 @@ public final class Probe implements ClientModInitializer {
     private static boolean busy;                    // some buttons draw frames while they work
     private static final List<Float> FRAMES = new ArrayList<>();
     private static Film film;
-    private static boolean pressed;
+    private static boolean pressed, quiet;
 
     @Override
     public void onInitializeClient() {
@@ -50,6 +67,7 @@ public final class Probe implements ClientModInitializer {
         if (busy) return;
         busy = true;
         try {
+            if (quiet) Hand.quiet(mc);
             if (film != null) now = film.frame(mc, x, y, pressed);
             while (at < STEPS.length && step(mc, STEPS[at].trim().split("\\s+"), now)) {
                 at++;
@@ -208,12 +226,50 @@ public final class Probe implements ClientModInitializer {
                 Hand.opening(mc, new Loading(Float.parseFloat(s[1])));
                 return true;
             }
+            case "open" -> {                                // one of the game's windows, in a world: open furnace raw_iron coal
+                switch (s[1]) {
+                    case "inventory" -> Hand.show(mc, new InventoryScreen(mc.player));
+                    case "advancements" -> Hand.show(mc, new AdvancementsScreen(mc.player.connection.getAdvancements()));
+                    case "pause" -> Hand.show(mc, new PauseScreen(true));
+                    default -> mc.getSingleplayerServer().execute(() -> open(mc.getSingleplayerServer().getPlayerList().getPlayers().get(0), s));
+                }
+                return true;
+            }
+            case "quiet" -> {                               // no messages in the corner from now on
+                quiet = true;
+                return true;
+            }
             case "quit" -> {
                 say("done");
                 mc.stop();
                 return true;
             }
             default -> throw new IllegalArgumentException("unknown step " + s[0]);
+        }
+    }
+
+    /** The window of a block that is put below the player, or of an animal or villager nearby; then the things into its first slots. */
+    private static void open(ServerPlayer p, String[] s) {
+        ServerLevel level = (ServerLevel) p.level();
+        if (s[1].equals("mob")) {
+            for (Entity e : level.getEntitiesOfClass(Entity.class, p.getBoundingBox().inflate(12))) {
+                if (e instanceof Merchant m) {
+                    m.setTradingPlayer(p);
+                    m.openTradingScreen(p, e.getDisplayName(), 3);
+                } else if (e instanceof HasCustomInventoryScreen h && e != p) h.openCustomInventoryScreen(p);
+                else continue;
+                return;
+            }
+            throw new IllegalStateException("nobody here");
+        }
+        BlockPos at = p.blockPosition().below();
+        BlockState block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(s[1])).defaultBlockState();
+        level.setBlockAndUpdate(at, block);
+        p.openMenu(block.getMenuProvider(level, at));
+        for (int i = 2; i < s.length; i++) {
+            if (s[i].equals("-")) continue;
+            Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(s[i]));
+            p.containerMenu.getSlot(i - 2).set(item == Items.POTION ? PotionContents.createItemStack(item, Potions.WATER) : new ItemStack(item, Math.min(5, item.getDefaultMaxStackSize())));
         }
     }
 

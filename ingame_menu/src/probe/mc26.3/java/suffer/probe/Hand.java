@@ -59,4 +59,12 @@ final class Hand {
         }
         return false;
     }
+
+    static void show(Minecraft mc, Screen s) {
+        mc.gui.setScreen(s);
+    }
+
+    static void quiet(Minecraft mc) {
+        mc.gui.toastManager().clear();
+    }
 }
