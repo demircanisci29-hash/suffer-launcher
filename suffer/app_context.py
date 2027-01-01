@@ -55,6 +55,9 @@ class AppContext(QObject):
         self.settings = Settings.load(user_dir / "settings.json")
         self._started = self._stopped = 0.0
         self._own_menu_said: set[str] = set()
+        self._without_mods: set[str] = set()         # profiles that shall start although their mods are still in the Vanilla set
+        self._waiting: dict[tuple, int] = {}
+        self.ask_mods = None                         # set by the window: ask_mods(instance, number of mods) asks the player and then launches
         Motion.configure(self.settings.animations, self.settings.performance_mode)
         self.store = InstanceStore(Path(self.settings.game_dir))
         self.launcher = LaunchService(self)
@@ -118,7 +121,33 @@ class AppContext(QObject):
         if self.launcher.busy and self.launcher.running_id == iid:
             raise ModSetError("Close Minecraft first - the mod folders cannot be switched while the game is running.")
         self.store.change_version(iid, mc_version, loader)
+        self._without_mods.discard(iid)
         self.instancesChanged.emit()
+
+    # -- mods that were added while a profile was Vanilla
+    def mods_waiting(self, inst) -> int:
+        """Mods of the Vanilla set that this profile could use; 0 as soon as it has mods of its own. All files are read once, then the answer is remembered."""
+        from .mods.adopt import stored, waiting
+        d = self.instance_dir(inst)
+        names = stored(d, inst.mc_version, inst.loader)
+        if not names:
+            return 0
+        key = (inst.id, inst.modset_key, names)
+        if key not in self._waiting:
+            self._waiting[key] = waiting(d, inst.mc_version, inst.loader)
+        return self._waiting[key]
+
+    def mods_adopted(self, inst, res) -> None:
+        """Say what has become of them (after mods.adopt.adopt)."""
+        self.modsChanged.emit(); self.instancesChanged.emit()
+        text = []
+        if res.off:
+            text.append("Switched off, because the game would not start with them: " + ", ".join(n for n, _ in res.off[:4]) + (f" and {len(res.off) - 4} more" if len(res.off) > 4 else "") + ".")
+        if res.left:
+            text.append(f"{res.left} file{'s' if res.left > 1 else ''} for other loaders stayed where {'they were' if res.left > 1 else 'it was'}.")
+        if res.needs_api:
+            text.append("Fabric API is missing: get it in the Mod Store.")
+        self.notice.emit(f"{res.used} mod{'s' if res.used != 1 else ''} for {inst.loader}", " ".join(text), "warning" if res.needs_api else "success")
 
     def rename_instance(self, iid: str, name: str):
         inst = self.store.get(iid)
@@ -199,6 +228,9 @@ class AppContext(QObject):
             self.launchDone.emit(inst.id, False, "No account selected. Add or choose one on the Accounts page.")
             self.navigate.emit(PAGE_ACCOUNTS)
             return
+        if self.ask_mods is not None and inst.id not in self._without_mods and (n := self.mods_waiting(inst)):
+            self.ask_mods(inst, n)                                   # otherwise it would look like Vanilla
+            return
         aid = acc.id
         self.logs.clear()
         if self.settings.ingame_menu and not ingame.menu_for(inst.mc_version, inst.loader):
@@ -207,6 +239,10 @@ class AppContext(QObject):
                 self._own_menu_said.add(inst.id)
                 self.notice.emit(f"“{inst.name}” opens with Minecraft's own menu", f"The black hole menu needs {ingame.needs()}.", "info")
         self.launcher.launch(inst, self.launch_config(inst), lambda: self.account_manager.session_for(aid), self.instance_dir(inst))
+
+    def launch_without_mods(self):
+        self._without_mods.add(self.selected_id)
+        self.launch_selected()
 
     def cancel_launch(self):
         self.launcher.cancel()

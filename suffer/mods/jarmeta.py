@@ -1,6 +1,7 @@
 """Read mod metadata from jars and detect incompatibilities (loader mismatch, duplicate ids, missing/incompatible
 dependencies, declared breaks). Pure Python; reads only the small metadata entries, never executes anything."""
 from __future__ import annotations
+import io
 import json
 import logging
 import re
@@ -17,7 +18,7 @@ except ModuleNotFoundError:          # Python < 3.11
 
 MAX_META = 1024 * 1024
 BUILTIN_IDS = {"minecraft", "java", "fabricloader", "fabric-loader", "forge", "neoforge", "fml", "javafml", "lowcodefml",
-               "mclanguage", "quilt_loader", "quilt-loader", "quilted_fabric_api"}
+               "mclanguage", "quilt_loader", "quilt-loader", "quilted_fabric_api", "mixinextras"}            # the last one is part of Fabric Loader
 
 
 # ---------------------------------------------------------------- versions
@@ -105,6 +106,7 @@ class ModMeta:
     breaks: list = field(default_factory=list)   # list[Dep] (range = versions that are broken)
     provides: list = field(default_factory=list)
     enabled: bool = True
+    jars: list = field(default_factory=list)     # other mods inside this file (Fabric, Quilt)
 
 
 def _read(z: zipfile.ZipFile, name: str) -> Optional[bytes]:
@@ -136,12 +138,14 @@ def read_mod_meta(jar: Path) -> Optional[ModMeta]:
     try:
         with zipfile.ZipFile(jar) as z:
             raw = _read(z, "fabric.mod.json")
+            if raw is not None and b"${version}" in raw and {"META-INF/neoforge.mods.toml", "META-INF/mods.toml"} & set(z.namelist()):
+                raw = None                                         # the build for another loader: its Fabric part was never filled in
             if raw is not None:
                 d = json.loads(raw.decode("utf-8-sig"))
                 deps = _as_deps(d.get("depends"))
                 prov = [p if isinstance(p, str) else p.get("id", "") for p in d.get("provides", [])]
                 return ModMeta(jar, d["id"], d.get("name", d["id"]), str(d.get("version", "")), "fabric", deps,
-                               _as_deps(d.get("breaks")), [p for p in prov if p], enabled)
+                               _as_deps(d.get("breaks")), [p for p in prov if p], enabled, [str(j.get("file", "")) for j in d.get("jars", []) if isinstance(j, dict)])
             raw = _read(z, "quilt.mod.json")
             if raw is not None:
                 d = json.loads(raw.decode("utf-8-sig")); q = d.get("quilt_loader", {})
@@ -183,6 +187,33 @@ def read_mod_meta(jar: Path) -> Optional[ModMeta]:
     return None
 
 
+def bundled_ids(mods: list[ModMeta]) -> set[str]:
+    """The ids of the mods that are packed inside these files. The loader takes them from there, so they need not be installed."""
+    found: set[str] = set()
+
+    def look(z: zipfile.ZipFile, names: list[str], depth: int) -> None:
+        for name in names:
+            try:
+                if z.getinfo(name).file_size > 16 * MAX_META:
+                    continue
+                with zipfile.ZipFile(io.BytesIO(z.read(name))) as inner:
+                    d = json.loads((_read(inner, "fabric.mod.json") or b"{}").decode("utf-8-sig"))
+                    found.update(i for i in [d.get("id"), *(p if isinstance(p, str) else p.get("id") for p in d.get("provides", []))] if i)
+                    if depth < 2:
+                        look(inner, [j.get("file", "") for j in d.get("jars", [])], depth + 1)
+            except (zipfile.BadZipFile, KeyError, OSError, ValueError, AttributeError) as e:
+                log.debug("cannot read %s: %s", name, e)
+
+    for m in mods:
+        if m.jars:
+            try:
+                with zipfile.ZipFile(m.file) as z:
+                    look(z, m.jars, 0)
+            except (zipfile.BadZipFile, OSError) as e:
+                log.debug("cannot read %s: %s", m.file.name, e)
+    return found
+
+
 # ---------------------------------------------------------------- analysis
 @dataclass
 class Issue:
@@ -192,9 +223,14 @@ class Issue:
     message: str
 
 
-def _loader_ok(mod_loader: str, instance_loader: str) -> bool:
+def wants(m: ModMeta, rng, version: str) -> bool:
+    """Is this version in the range that the mod has written down, in the way its loader reads it?"""
+    return fabric_matches(rng, version) if m.loader in ("fabric", "quilt") else maven_matches(str(rng), version)
+
+
+def loader_reads(mod_loader: str, instance_loader: str) -> bool:
     il = instance_loader.lower()
-    if mod_loader == "unknown" or il == "vanilla":
+    if mod_loader == "unknown" or il == "vanilla":                # Vanilla ignores all of them
         return True
     if il == "quilt":
         return mod_loader in ("quilt", "fabric")                # Quilt runs Fabric mods
@@ -213,10 +249,11 @@ def analyze(mods: list[ModMeta], mc_version: str, loader: str, unreadable: list[
         for p in m.provides:
             provided.setdefault(p, m)
     has_fabric_api = "fabric-api" in provided or "fabric" in provided
+    inside: Optional[set] = None                                  # only read if something seems to be missing
     for name in unreadable or []:
         issues.append(Issue("warning", "unreadable", name, "Could not read this file's mod information (not a standard mod jar?)."))
     for m in active:
-        if not _loader_ok(m.loader, loader):
+        if not loader_reads(m.loader, loader):
             issues.append(Issue("error", "loader", m.file.name, f"{m.name} is a {m.loader.capitalize()} mod but this instance uses {loader}."))
     for mid, lst in by_id.items():
         if len(lst) > 1:
@@ -232,6 +269,10 @@ def analyze(mods: list[ModMeta], mc_version: str, loader: str, unreadable: list[
             if d.id in BUILTIN_IDS:
                 continue
             target = provided.get(d.id) or (provided.get("fabric-api") if has_fabric_api and d.id.startswith("fabric-") else None)
+            if target is None and inside is None:
+                inside = bundled_ids(active)
+            if target is None and d.id in inside:
+                continue
             if target is None:
                 issues.append(Issue("error", "missing", m.file.name, f"{m.name} requires “{d.id}”, which is not installed (or is disabled)."))
             elif target.mod_id == d.id and target.version:

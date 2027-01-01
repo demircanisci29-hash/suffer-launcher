@@ -22,6 +22,21 @@ class BusyDialog(LiquidGlassDialog):
         pass
 
 
+def adopt_mods(parent, ctx, inst, then=None):
+    """Move the mods of a profile that was Vanilla into the set of its loader (mods/adopt.py), say what happened, go on with `then`."""
+    from ..mods.adopt import adopt
+    from .liquid import warn
+
+    def done(res, err):
+        if err:
+            warn(parent, "Mods", err)
+            return
+        ctx.mods_adopted(inst, res)
+        if then:
+            then()
+    run_with_progress(parent, ctx, f"Preparing the mods for {inst.loader}", lambda c: adopt(ctx.instance_dir(inst), inst.mc_version, inst.loader), done, cancellable=False)
+
+
 def run_with_progress(parent, ctx, title: str, fn, on_done, cancellable: bool = True):
     """Modal progress for a worker-thread job. on_done(result, error) runs in the GUI thread after the dialog closes."""
     state = {"token": 0}

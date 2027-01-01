@@ -4,12 +4,13 @@ from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QImage, QPainter, QPixmap
 from PySide6.QtWidgets import QDialog, QGridLayout, QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 
-from ..core.instances import DEFAULT_VERSIONS, LOADERS, Instance
+from ..core.instances import DEFAULT_VERSIONS, Instance
 from .liquid import LiquidGlassDialog, LiquidGlassDropdown, LiquidGlassInput, LiquidGlassSlider, label
 from .liquid.icons import block_pixmap, draw_icon
 from .liquid.painter import GlassSpec, glass, shape
 from .liquid.theme import font, theme
 from .liquid.tokens import Type
+from .version_picker import VersionPicker
 
 
 # ---------------------------------------------------------------- pictures
@@ -243,62 +244,68 @@ def memory_text(mb: int) -> str:
 
 
 class NewInstanceDialog(LiquidGlassDialog):
-    def __init__(self, default_ram: int, parent=None):
-        super().__init__("New instance", parent, width=480, subtitle="Every instance has its own mods, worlds and settings.")
+    def __init__(self, default_ram: int, parent=None, ctx=None):
+        super().__init__("New instance", parent, width=500, subtitle="Every instance has its own mods, worlds and settings.")
         self.name = LiquidGlassInput(placeholder="My next world"); self.name.setMaxLength(64)
         self.body.addLayout(_field("Name", self.name))
-        row = QHBoxLayout(); row.setSpacing(4)
-        self.version = LiquidGlassDropdown(DEFAULT_VERSIONS, editable=True); self.loader = LiquidGlassDropdown(LOADERS)
-        row.addLayout(_field("Minecraft version", self.version), 3); row.addLayout(_field("Loader", self.loader), 2); self.body.addLayout(row)
+        self.pick = VersionPicker(ctx, field=_field); self.version, self.loader = self.pick.version, self.pick.loader; self.body.addWidget(self.pick)
         self.ram_label = label("", Type.CAPTION, True, "text2"); self.ram_label.setContentsMargins(5, 0, 0, 0); self.body.addWidget(self.ram_label)
         self.ram = LiquidGlassSlider(1024, 32768, default_ram, 512, "Memory")
         self.ram.valueChanged.connect(self._ram); self.body.addWidget(self.ram); self._ram(default_ram)
         self.add_button("Cancel").clicked.connect(self.reject)
         self.ok = self.add_button("Create", "primary", "plus"); self.ok.clicked.connect(self._accept)
         self.name.returnPressed.connect(self._accept)
+        self.pick.changed.connect(lambda: self.ok.setEnabled(not self.pick.problem()))
+
+    def done(self, r):
+        self.pick.close_picker(); super().done(r)
 
     def _ram(self, v: int):
         self.ram_label.setText(f"Memory: {memory_text(v)}")
 
     def _accept(self):
-        if self.name.text().strip():
-            self.accept()
-        else:
+        if not self.name.text().strip():
             self.name.setError(True); self.name.setFocus()
+        elif not self.pick.problem():
+            self.accept()
 
     def showEvent(self, e):
         super().showEvent(e)
         self.name.setFocus()
 
     def instance(self) -> Instance:
-        return Instance(name=self.name.text().strip(), mc_version=self.version.currentText().strip() or DEFAULT_VERSIONS[0],
+        return Instance(name=self.name.text().strip(), mc_version=self.pick.mc() or DEFAULT_VERSIONS[0],
                         loader=self.loader.currentText(), ram_mb=self.ram.value())
 
 
 class ChangeVersionDialog(LiquidGlassDialog):
-    def __init__(self, inst: Instance, parent=None):
-        super().__init__(f"Change version of “{inst.name}”", parent, width=500,
+    def __init__(self, inst: Instance, parent=None, ctx=None):
+        super().__init__(f"Change version of “{inst.name}”", parent, width=520,
                          subtitle="Mods and dependencies are kept separately for every version + loader. Your current mods are stored automatically, and "
                                   "the mods of the new version (if you used it before) come back by themselves.")
-        row = QHBoxLayout(); row.setSpacing(4)
-        self.version = LiquidGlassDropdown(list(dict.fromkeys([inst.mc_version, *DEFAULT_VERSIONS])), editable=True)
-        self.loader = LiquidGlassDropdown(LOADERS); self.loader.setCurrentText(inst.loader)
-        row.addLayout(_field("Minecraft version", self.version), 3); row.addLayout(_field("Loader", self.loader), 2); self.body.addLayout(row)
-        self.set_label = label("", Type.CAPTION, True, "text2"); self.set_label.setContentsMargins(5, 0, 0, 0); self.body.addWidget(self.set_label)
-        self.version.currentTextChanged.connect(self._upd); self.loader.currentTextChanged.connect(self._upd); self._upd()
+        self.inst = inst
+        self.pick = VersionPicker(ctx, inst.mc_version, inst.loader, _field); self.version, self.loader = self.pick.version, self.pick.loader; self.body.addWidget(self.pick)
+        self.set_label = label("", Type.CAPTION, True, "text2", wrap=True); self.set_label.setContentsMargins(5, 0, 5, 0); self.body.addWidget(self.set_label)
         self.add_button("Cancel").clicked.connect(self.reject)
-        self.add_button("Apply", "primary", "check").clicked.connect(self.accept)
+        self.ok = self.add_button("Apply", "primary", "check"); self.ok.clicked.connect(self.accept)
+        self.pick.changed.connect(self._upd); self._upd()
+
+    def done(self, r):
+        self.pick.close_picker(); super().done(r)
 
     def _upd(self, *_):
         from ..core.modsets import modset_key
-        self.set_label.setText(f"Mod set: {modset_key(self.version.currentText().strip(), self.loader.currentText())}")
+        mc, loader = self.values()
+        along = self.inst.loader == "Vanilla" and loader != "Vanilla" and mc == self.inst.mc_version
+        self.set_label.setText(f"Mod set: {modset_key(mc, loader)}" + (f"  ·  The {loader} mods you added to this profile come along." if along else ""))
+        self.ok.setEnabled(not self.pick.problem())
 
     def values(self) -> tuple[str, str]:
-        return self.version.currentText().strip(), self.loader.currentText()
+        return self.pick.mc(), self.pick.loader_name()
 
 
 def ask_new_instance(parent, ctx) -> bool:
-    dlg = NewInstanceDialog(ctx.settings.ram_mb, parent)
+    dlg = NewInstanceDialog(ctx.settings.ram_mb, parent, ctx)
     if dlg.exec() == QDialog.DialogCode.Accepted:
         inst = dlg.instance()
         if inst.ram_mb == ctx.settings.ram_mb:

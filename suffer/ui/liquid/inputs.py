@@ -1,6 +1,6 @@
 """Text input, text area, rich-text view and dropdown."""
 from __future__ import annotations
-from PySide6.QtCore import QEvent, QModelIndex, QObject, QPoint, QRectF, QSize, Qt
+from PySide6.QtCore import QEvent, QModelIndex, QObject, QPoint, QRect, QRectF, QSize, Qt
 from PySide6.QtGui import QAction, QFontMetrics, QGuiApplication, QPainter, QPalette
 from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QFrame, QLineEdit, QListView, QPlainTextEdit, QStyle, QStyledItemDelegate, QTextBrowser, QWidget)
 
@@ -213,7 +213,7 @@ class LiquidGlassDropdown(_Field, QComboBox):
             self.setEditable(True)
             self.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
             ed = self.lineEdit()
-            ed.setFrame(False); ed.setFont(self.font()); _field_palette(ed); ed.setCursor(Qt.CursorShape.IBeamCursor)
+            ed.setFrame(False); ed.setFont(self.font()); _field_palette(ed); ed.setCursor(Qt.CursorShape.IBeamCursor); ed.installEventFilter(self)
         self.addItems(list(items))
 
     def retint(self) -> None:
@@ -231,8 +231,17 @@ class LiquidGlassDropdown(_Field, QComboBox):
 
     def resizeEvent(self, e):
         super().resizeEvent(e)
-        if self.lineEdit() is not None:
-            self.lineEdit().setGeometry(HALO + 9, HALO + 1, self.width() - 2 * HALO - 42, self.height() - 2 * HALO - 2)
+        self._place_edit()
+
+    def _place_edit(self) -> None:
+        ed = self.lineEdit()
+        if ed is not None and ed.geometry() != (want := QRect(HALO + 9, HALO + 1, self.width() - 2 * HALO - 42, self.height() - 2 * HALO - 2)):
+            ed.setGeometry(want)
+
+    def eventFilter(self, o, e):
+        if o is self.lineEdit() and e.type() in (QEvent.Type.Resize, QEvent.Type.Move):
+            self._place_edit()                            # Qt puts it back to the edge whenever the list changes
+        return super().eventFilter(o, e)
 
     def mousePressEvent(self, e):
         if self.isEditable() and e.button() == Qt.MouseButton.LeftButton and e.position().x() > self.width() - 38 - HALO:

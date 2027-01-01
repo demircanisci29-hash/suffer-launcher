@@ -7,7 +7,7 @@ from ..core.packs import list_mods, set_mod_enabled, human_size
 from ..mods.jarmeta import analyze, scan_folder
 from ..mods.models import ProviderError
 from ..mods.registry import ModRegistry
-from ..ui.busy import run_with_progress
+from ..ui.busy import adopt_mods, run_with_progress
 from ..ui.liquid import LiquidGlassButton, LiquidGlassIconButton, ask, warn
 from ..ui.mod_dialogs import UpdatesDialog, HistoryDialog, ProblemsDialog
 
@@ -33,7 +33,9 @@ class ModsPage(ListPage):
     def header_buttons(self):
         self.b_prob = LiquidGlassButton("Problems", "warning", "destructive"); self.b_prob.clicked.connect(self.show_problems); self.b_prob.hide()
         self.b_upd = LiquidGlassButton("Updates", "download", "secondary"); self.b_upd.clicked.connect(self.check_updates)
-        return [self.b_prob, self.b_upd]
+        self.b_use = LiquidGlassButton("Use stored mods", "mods", "primary"); self.b_use.clicked.connect(self.use_stored); self.b_use.hide()
+        self.b_loader = LiquidGlassButton("Choose a loader", "swap", "primary"); self.b_loader.clicked.connect(self.choose_loader); self.b_loader.hide()
+        return [self.b_use, self.b_loader, self.b_prob, self.b_upd]
 
     def toolbar_extras(self):
         self.b_hist = LiquidGlassIconButton("history", "Installation history", "secondary"); self.b_hist.clicked.connect(self.show_history)
@@ -56,6 +58,7 @@ class ModsPage(ListPage):
 
     def _scan_async(self, d, inst):
         """Read mod metadata on a worker thread (jars can be many); the Problems button appears when something is wrong."""
+        self.b_loader.setVisible(bool(inst) and inst.loader == "Vanilla")
         if inst is None:
             return
         self._scan_token += 1
@@ -63,12 +66,13 @@ class ModsPage(ListPage):
 
         def work(c):
             metas, bad = scan_folder(d / "mods")
-            return analyze(metas, mc, loader, bad)
+            return analyze(metas, mc, loader, bad), self.ctx.mods_waiting(inst)
 
         def done(res, err):
             if token != self._scan_token or err or self.closed:
                 return
-            self._issues = res or []
+            self._issues, n = res
+            self.b_use.setText(f"Use {n} stored mod{'s' if n != 1 else ''}"); self.b_use.setVisible(n > 0)
             self.b_prob.setText(f"Problems ({len(self._issues)})")
             self.b_prob.setVisible(bool(self._issues))
         self.ctx.tasks.submit(work, done)
@@ -111,6 +115,9 @@ class ModsPage(ListPage):
         on = sum(1 for m in entries if m.enabled)
         deps = sum(1 for m in entries if self._is_dep(m))
         text = f"Set {self._key}  ·  {on} of {len(entries)} files enabled  ·  {deps} dependencies"
+        inst = self.ctx.selected()
+        if inst and inst.loader == "Vanilla" and entries:
+            return "Vanilla does not load mods. Choose a loader for this profile, its mods come along."
         others = [s for s in (self._mgr.list_sets() if self._mgr else []) if not s.active and (s.mods or s.deps)]
         if others:
             text += "  ·  stored: " + ", ".join(f"{s.key} ({s.mods}+{s.deps})" for s in others[:4])
@@ -158,6 +165,17 @@ class ModsPage(ListPage):
                 self.ctx.modsChanged.emit()
             run_with_progress(self, self.ctx, "Updating mods", work, applied)
         run_with_progress(self, self.ctx, "Checking for updates", lambda c: mm.check_updates(), found, cancellable=False)
+
+    def use_stored(self):
+        inst = self.ctx.selected()
+        if inst:
+            adopt_mods(self, self.ctx, inst)
+
+    def choose_loader(self):
+        from .instances import change_version
+        inst = self.ctx.selected()
+        if inst:
+            change_version(self, self.ctx, inst)
 
     def show_history(self):
         inst = self.ctx.selected()

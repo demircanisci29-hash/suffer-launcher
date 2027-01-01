@@ -7,7 +7,7 @@ from .base import Page
 from ..core import instance_ops as ops
 from ..core.instances import Instance
 from ..core.modsets import ModSetError
-from ..ui.busy import run_with_progress
+from ..ui.busy import adopt_mods, run_with_progress
 from ..ui.instance_dialogs import BackupsDialog, InstanceSettingsDialog
 from ..ui.liquid import (ElidedLabel, LiquidGlassButton, LiquidGlassCard, LiquidGlassIconButton, LiquidGlassMenu, LiquidScrollArea, ask, ask_text, label, panel_layout, warn)
 from ..ui.liquid.tokens import Type
@@ -71,14 +71,7 @@ class InstanceCard(LiquidGlassCard):
             self.ctx.rename_instance(self.inst.id, text)
 
     def _change_version(self):
-        dlg = ChangeVersionDialog(self.inst, self.page)
-        if dlg.exec():
-            mc, loader = dlg.values()
-            if mc and (mc, loader) != (self.inst.mc_version, self.inst.loader):
-                try:
-                    self.ctx.change_version(self.inst.id, mc, loader)
-                except ModSetError as e:
-                    warn(self.page, "Change version", str(e))
+        change_version(self.page, self.ctx, self.inst)
 
     def _reset_icon(self):
         ops.clear_custom_icon(self.ctx.store, self.inst.id); self.ctx.instancesChanged.emit()
@@ -86,6 +79,23 @@ class InstanceCard(LiquidGlassCard):
     def _delete(self):
         if ask(self.page, "Delete instance", f"Delete “{self.inst.name}” and all of its files?", yes="Delete", danger=True, info="Mods, worlds and packs of this instance are deleted too. This cannot be undone."):
             self.ctx.remove_instance(self.inst.id)
+
+
+def change_version(parent, ctx, inst) -> None:
+    """Ask for another version or loader. The mods of a profile that was Vanilla come along, because they were of no use there."""
+    dlg = ChangeVersionDialog(inst, parent, ctx)
+    if not dlg.exec():
+        return
+    (mc, loader), before = dlg.values(), (inst.mc_version, inst.loader)
+    if not mc or (mc, loader) == before:
+        return
+    try:
+        ctx.change_version(inst.id, mc, loader)
+    except ModSetError as e:
+        warn(parent, "Change version", str(e))
+        return
+    if before == (mc, "Vanilla") and ctx.mods_waiting(inst):
+        adopt_mods(parent, ctx, inst)
 
 
 class NewCard(LiquidGlassCard):

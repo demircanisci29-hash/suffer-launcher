@@ -173,6 +173,23 @@ class ModSetManager:
             log.info("mod set %s activated: stashed %d, restored %d, conflicts %d", key, res.stashed, res.restored, len(res.conflicts))
         return res
 
+    def bring(self, files: list[Path], deps: set[str]) -> int:
+        """Move stored files of another set into the live folder (the active set). `deps` are the names of those that are dependencies."""
+        conflicts: list = []
+        try:
+            self.live.mkdir(parents=True, exist_ok=True)
+            st = self._load()
+            known = {norm(n) for n in st["dependencies"]}
+            for p in files:
+                dst = self._move_unique(p, self.live, conflicts)
+                if norm(p.name) in deps:
+                    known.add(norm((dst or p).name))
+            st["dependencies"] = sorted(known)
+            self._save(st)
+        except OSError as e:
+            raise ModSetError(f"Could not move the mods ({e}). Close Minecraft and try again; no files were deleted.") from e
+        return len(files)
+
     # ------------------------------------------------------------ info
     def list_sets(self) -> list[SetInfo]:
         st = self._load()

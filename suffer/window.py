@@ -18,7 +18,8 @@ from .pages.screenshots import ScreenshotsPage
 from .pages.settings import SettingsPage
 from .pages.worlds import WorldsPage
 from .ui.anim import Motion, Tween
-from .ui.liquid import LiquidGlassNavRail, NotificationCenter
+from .ui.busy import adopt_mods
+from .ui.liquid import LiquidGlassMessageBox, LiquidGlassNavRail, NotificationCenter
 from .ui.liquid.background import BackgroundConfig, BlackHoleBackground
 from .ui.liquid.effects import LiveResize, PointerLight
 from .ui.liquid.painter import set_cache_budget
@@ -126,6 +127,7 @@ class MainWindow(QWidget):
         self.rail.select(PAGE_HOME)
         ctx.navigate.connect(self.go)
         ctx.notice.connect(lambda title, text, tone: self.toasts.notify(title, text, tone))
+        ctx.ask_mods = self._ask_mods
         ctx.settingsChanged.connect(self._apply_appearance)
         ctx.download_service.changed.connect(self._update_badge)
         QGuiApplication.instance().applicationStateChanged.connect(self._activity)
@@ -133,6 +135,17 @@ class MainWindow(QWidget):
         self.bg.statusChanged.connect(self._background_status); ctx.backgroundRefresh.connect(self.bg.refresh_playlist)
         self._background_status()
         self._apply_appearance()
+
+    # -------------------------------------------------------------- mods from the time when a profile was Vanilla
+    def _ask_mods(self, inst, n: int):
+        box = LiquidGlassMessageBox(self, f"“{inst.name}” has no mods yet", f"{n} mod{'s were' if n > 1 else ' was'} added while this profile was Vanilla. Vanilla ignores mods, {inst.loader} can use them.", "question",
+                                    "Without them the game looks like Vanilla. Mods that would clash are switched off; you can change that on the Mods page.", width=480)
+        box.add_choice("", "Cancel", "ghost"); box.add_choice("without", "Start without them"); box.add_choice("use", "Use them", "primary", default=True)
+        choice = box.run()
+        if choice == "use":
+            adopt_mods(self, self.ctx, inst, self.ctx.launch_selected)
+        elif choice == "without":
+            self.ctx.launch_without_mods()
 
     # -------------------------------------------------------------- navigation
     def go(self, index: int):

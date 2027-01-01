@@ -36,7 +36,10 @@ def _vkey(v: str):
 
 
 def neoforge_prefix(mc: str) -> str:
-    """MC 1.21.1 -> '21.1.'; 1.21 -> '21.0.'; 1.20.4 -> '20.4.'"""
+    """MC 1.21.1 -> '21.1.'; 1.21 -> '21.0.'; 1.20.4 -> '20.4.'; since 2026 the whole version: 26.3 -> '26.3.0.'; 26.4.1 -> '26.4.1.'"""
+    m = re.fullmatch(r"(2[6-9]|[3-9]\d)\.(\d+)(?:\.(\d+))?", mc)
+    if m:
+        return f"{m.group(1)}.{m.group(2)}.{m.group(3) or 0}."
     m = re.match(r"1\.(\d+)(?:\.(\d+))?", mc)
     if not m:
         raise LoaderError(f"Unsupported Minecraft version for NeoForge: {mc}")
