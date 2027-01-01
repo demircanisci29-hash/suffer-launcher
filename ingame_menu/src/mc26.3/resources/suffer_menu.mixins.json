@@ -3,6 +3,7 @@
   "package": "suffer.menu.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "AbstractWidgetMixin",
     "GuiGraphicsExtractorMixin",
     "GuiMixin",
     "LoadingAccess",

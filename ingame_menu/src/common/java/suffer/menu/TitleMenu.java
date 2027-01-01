@@ -182,12 +182,18 @@ final class TitleMenu {
         footer(g, ink, late);
     }
 
-    /** The glass of a button. The button itself is drawn invisibly first: that is where Minecraft notices the pointer and shows tooltips. */
+    /** Minecraft notices the pointer and shows tooltips while it draws a button, so this has to happen although nothing of it may be seen. */
+    private static void notice(Canvas g, AbstractWidget w, int mx, int my, float partial) {
+        w.setAlpha(0);
+        if (w instanceof Unseen u) u.suffer$notice(g, mx, my, partial);
+        else Compat.show(g, w, mx, my, partial);
+        w.setAlpha(1);
+    }
+
+    /** The glass of a button. */
     private void surface(Canvas g, Item i, float p, int mx, int my, float partial) {
         AbstractWidget w = i.widget;
-        w.setAlpha(0);
-        Compat.show(g, w, mx, my, partial);
-        w.setAlpha(1);
+        notice(g, w, mx, my, partial);
         boolean lit = w.active && w.isHoveredOrFocused();
         float dt = Backdrop.step(), h = w.getHeight();
         if (lit && !i.lit && p > .9f) for (int k = 0; k < 4; k++) Backdrop.lights().burst((float) (w.getX() + 3) / height, (w.getY() + h * (.2f + .2f * k)) / height, 1, .2f);
@@ -240,9 +246,7 @@ final class TitleMenu {
         if (!ink.knows(s)) return false;
         float wide = ink.width(s, 6.4f, .1f), x = width - 9 - wide;
         w.setRectangle((int) Math.ceil(wide) + 2, 11, (int) x - 1, height - 15);
-        w.setAlpha(0);
-        Compat.show(g, w, mx, my, partial);
-        w.setAlpha(1);
+        notice(g, w, mx, my, partial);
         ink.text(g, s, x, height - 8, 6.4f, Paint.alpha(w.isHoveredOrFocused() ? TEXT : QUIET, p * (w.isHoveredOrFocused() ? 1 : .5f)), .01f, .1f);
         return true;
     }

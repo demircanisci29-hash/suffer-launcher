@@ -15,8 +15,9 @@ import suffer.menu.Canvas;
 import suffer.menu.SufferTitleScreen;
 import suffer.menu.Transition;
 
-/** The black hole behind the menus that show Minecraft's panorama, the lights above it, and a short movement when a menu opens. */
-@Mixin(Screen.class)
+/** The black hole behind the menus that show Minecraft's panorama, the lights above it, and a short movement when a menu opens.
+ * The low number makes it the first to be asked, before other mods that put something behind the menus. */
+@Mixin(value = Screen.class, priority = 900)
 abstract class ScreenMixin {
     @Shadow @Final protected Minecraft minecraft;
     @Shadow public int width;

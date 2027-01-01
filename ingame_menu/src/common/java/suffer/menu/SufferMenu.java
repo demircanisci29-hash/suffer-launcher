@@ -1,6 +1,7 @@
 package suffer.menu;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,6 +19,16 @@ public final class SufferMenu implements ClientModInitializer {
 
     public static boolean on() {
         return failures == 0 || failures < TRIES && System.nanoTime() - again > 0;
+    }
+
+    /** "Reimagined Intro" plays a second one between the opening and the title screen. Here it counts as played already; everything else of that mod stays. */
+    public static void noOtherIntro() {
+        if (!FabricLoader.getInstance().isModLoaded("reimagined-intro")) return;
+        try {
+            Class.forName("noobtrieu.reimaginedintro.client.IntroManager").getMethod("setHasPlayed", boolean.class).invoke(null, true);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            LOG.info("The intro of Reimagined Intro cannot be left out: {}", e.toString());
+        }
     }
 
     /** A drawing problem must never cost the player the game: Minecraft's own menu takes over. After ten seconds this one tries again, at most twice. */

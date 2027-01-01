@@ -45,6 +45,14 @@ Renkler launcher temasından gelir: **Liquid Black Hole** mor, **Blueshift** mav
 **Kapatmak için:** Settings → Appearance → *Black hole menu in Minecraft*. Yalnızca açılış sahnesi için: *Opening scene in Minecraft*.<br>
 Test bilgisayarında (RTX 3050 dizüstü, 1080p) menü 60 FPS verdi, Minecraft'ın kendi menüsüyle aynı. Nasıl çalıştığı: [docs/INGAME_MENU.md](docs/INGAME_MENU.md).
 
+### Kara delik envanterin arkasında
+Oyunun pencereleri için ayrı bir **kaynak paketi** de var. Envanter, sandık, üretim masası, ocak, büyü masası ve diğer bütün pencerelerin arkasında kara delik durur; yuvalar, sıcak çubuk, düğmeler ve ipuçları
+koyu camdan olur, güneş bile küçük bir kara deliktir. Renkleri launcher temandan gelir.
+
+<div align="center"><img src="docs/media/game-pack.webp" width="800" alt="Envanter, sandık ve yaratıcı envanterin arkasında turuncu, mor ve mavi kara delik"></div>
+
+**Açmak için:** Resource Packs → **Add black hole pack**. Mod gerekmez, Vanilla profilde de çalışır. Minecraft **26.3** ve **1.21.11** içindir. Ayrıntılar: [docs/RESOURCE_PACK.md](docs/RESOURCE_PACK.md).
+
 ---
 
 ## Launcher
@@ -58,8 +66,9 @@ da oyunu kapatır. Oyun çökerse nedeni okunabilir bir raporla gösterilir.
 <div align="center"><img src="docs/media/launcher-launch.webp" width="800" alt="Launch düğmesine basılıyor, hazırlık ilerliyor ve Minecraft çalışıyor"></div>
 
 ### Profiller
-Her profilin (instance) kendi modları, dünyaları ve ayarları vardır. **Vanilla, Fabric, Forge, NeoForge** ve **Quilt** seçilebilir. Sürüm ya da yükleyici değişince modlar da kendiliğinden
-o sürümün setine geçer. Profiller çoğaltılabilir, yedeklenebilir, dışa ve içe aktarılabilir.
+Her profilin (instance) kendi modları, dünyaları ve ayarları vardır. Yeni profil penceresinde Minecraft'ın **bütün sürümleri** listelenir; istersen snapshot, beta ve alfalar da. **Vanilla, Fabric, Forge,
+NeoForge** ve **Quilt** seçilebilir, seçtiğin sürüm için o yükleyici yoksa pencere bunu hemen söyler. Sürüm ya da yükleyici değişince modlar da kendiliğinden o sürümün setine geçer. Vanilla iken eklediğin
+modlar, profile bir yükleyici seçince onunla birlikte gelir. Profiller çoğaltılabilir, yedeklenebilir, dışa ve içe aktarılabilir.
 
 <div align="center"><img src="docs/media/launcher-new-instance.webp" width="800" alt="Yeni profil oluşturma penceresi"></div>
 
@@ -148,6 +157,7 @@ python main.py
 | Launch oyunu açmıyor | Hata penceresindeki son satırlara bak. Kayıt dosyası: `%USERPROFILE%\.suffer_launcher\logs\launcher.log` |
 | "This game needs Java 21 or newer" | Settings → Java → **Automatic** seç; launcher doğru Java'yı kendisi bulur |
 | Oyunda kara delik yok | Home sayfasında profilin yanında **Black hole menu** yazmalı. **Original menu** yazıyorsa profil Vanilla ya da başka bir sürüm; Fabric ile 26.3 ya da 1.21.11 seç |
+| Fabric seçtim ama oyun Vanilla gibi | Ana menüde sürümün yanında **FABRIC**, altta mod sayısı yazar. Sayı 0 ise Mods sayfasına bak: modları profil Vanilla iken eklediysen orada **Use … stored mods** düğmesi vardır |
 | Menü bir modla çakışıyor | Settings → Appearance → *Black hole menu in Minecraft* anahtarını kapat |
 | Launcher yavaş | Settings → Appearance → Performance mode → **Low power** |
 | Ekran kartı sürücüsü sorunu | `SUFFER_BACKGROUND_SURFACE=software` ortam değişkeniyle başlat |
@@ -159,14 +169,14 @@ main.py                   başlangıç noktası
 suffer/                   launcher: ui/ ve pages/ arayüz, minecraft/ java/ downloads/ mods/ worlds/ motor
 ingame_menu/              Minecraft'ın içindeki menü (Fabric modu, Java), hazır dosyaları assets/ingame/
 suffer_cloud/, deploy/    isteğe bağlı bulut sunucusu
-assets/                   arka plan videoları ve oyun içi video
+assets/                   arka plan videoları, oyun içi video ve kaynak paketi
 packaging/, tools/        Windows programını, videoları ve simgeleri üreten araçlar
 tests/                    otomatik testler
 ```
 
 | Belge | |
 |---|---|
-| [Oyun içi menü](docs/INGAME_MENU.md) | nasıl çalışır, nasıl derlenir, ölçümler |
+| [Oyun içi menü](docs/INGAME_MENU.md) · [kaynak paketi](docs/RESOURCE_PACK.md) | nasıl çalışır, nasıl derlenir, ölçümler |
 | [Tasarım sistemi](docs/DESIGN_SYSTEM.md) | renkler, cam, bileşenler |
 | [Modlar](docs/MODS.md) · [İndirmeler](docs/DOWNLOADS.md) · [Dünyalar](docs/WORLDS_SCREENSHOTS.md) · [Hesaplar](docs/ACCOUNTS.md) | özelliklerin ayrıntıları |
 | [Suffer Cloud](docs/CLOUD.md) · [sunucu kurulumu](docs/CLOUD_DEPLOY.md) | kendi sunucunda ayar ve yedek eşitleme; adres girmeden hiçbir şey gönderilmez |

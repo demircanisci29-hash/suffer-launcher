@@ -6,7 +6,7 @@ use the same glass, and the video wherever Minecraft shows its panorama.
 
 **The opening** is a short film in place of Minecraft's loading screen. Steve stands on an island in space, a small black hole at his feet and the Mojang logo in front of him. While the game loads, the camera
 shows him from far away, over his shoulder and from the front; a thread of light in the lower bar shows how far it is. As soon as everything is ready he kicks the hole, in slow motion. The camera follows it to the
-logo; the hole swallows the logo, tears up the island, swallows Steve and grows into the background of the title screen. After loading this takes about six seconds, four more than Minecraft's own fade; a
+logo; the hole swallows the logo, tears up the island, swallows Steve and grows into the background of the title screen. After loading this takes six to seven seconds, Minecraft's own fade about two; a
 click, the space bar, Enter or Escape hurries it. Later loading screens (new resource packs) stay Minecraft's own.
 
 **Needs:** a Fabric instance with Minecraft **26.3** or **1.21.11**. Vanilla cannot load it, because Minecraft without a mod loader cannot be changed. Forge, NeoForge,
@@ -24,6 +24,10 @@ Minecraft's own setting for the blur behind menus still applies.
 
 The same goes for the opening (`OpeningOverlay` extends `LoadingOverlay`): what is loaded, and what happens afterwards, is decided by Minecraft's own code, only the picture is another. The Mojang logo, Steve's
 skin and the blocks are read from the game that is running; no picture of Mojang is part of this project. The sounds are Minecraft's too and follow its volume settings. With *Hide Lightning Flashes* the flashes are weaker, and *Distortion Effects* decides how much the camera shakes.
+
+**Other mods with a menu of their own.** Only the title screen is arranged by this mod, and its buttons are not drawn by anyone else there. In the other menus it only replaces pictures, so what other mods add stays visible.
+Two mods get special treatment while this menu is switched on: *Reimagined Intro* does not play its own intro after the opening (its key for playing it still works), and *MaceFlow* (1.21.11) does not paint the buttons
+outside of a world, because its letters lack those of Turkish and many other languages. Switch this menu off and both behave as before.
 
 If anything goes wrong while drawing (driver, another mod, a missing file), the error is written to the game log and Minecraft's own menu takes over. After ten seconds this menu tries again, at
 most twice; then Minecraft's own menu stays until the next start. A single damaged image of the video is only left out.
@@ -97,6 +101,7 @@ that counts its own position, and one bad picture is left out instead of ending 
 other menus have the new look.
 
 ### The test tool
+`open furnace raw_iron coal` puts a block below the player, opens its window and fills its first slots (`open inventory`, `open mob` for a villager or a horse nearby).
 `gradlew probe` builds `build/probe/suffer-probe-<version>.jar`. It plays a script in an invisible window and leaves pictures and measurements. Add these JVM arguments to an instance:
 
     -Dfabric.addMods=C:/…/suffer-probe-26.3.jar "-Dsuffer.probe=title; wait 4; path .2 .9 .6 .3 1; shot title; press menu.options; wait 1; shot options; quit" -Dsuffer.probe.out=C:/pictures

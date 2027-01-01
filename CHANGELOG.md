@@ -4,6 +4,17 @@
 ### Added
 - **Opening scene in Minecraft** (Fabric with 26.3 or 1.21.11), a short film in place of the loading screen: Steve on an island in space, different camera positions while the game loads, then a kick in slow motion
   sends a small black hole into the Mojang logo. It swallows the logo, the island and Steve and becomes the background of the title screen. A click or the space bar hurries it. Settings → Appearance → *Opening scene in Minecraft*. docs/INGAME_MENU.md.
+- **Resource pack "Suffer Black Hole"** (26.3 and 1.21.11, every loader and Vanilla): a black hole behind the inventory, chests and every other window of the game, with slots, hotbar, buttons and messages
+  of dark glass, in the colours of the launcher's theme. Resource Packs → *Add black hole pack*. docs/RESOURCE_PACK.md.
+- *New instance* and *Change version* list **every version of Minecraft** (105 releases at the moment, with the check box also snapshots, betas and alphas) instead of a short list, and say at once when a loader
+  does not exist for the chosen version.
+- Mods that were added while a profile was Vanilla **come along when it gets a loader**. Up to now they stayed in the folder of the Vanilla set without a word, and the game looked as if it had no loader at all.
+  For profiles where this has happened already, Launch asks once whether the stored mods should be used, and the Mods page has a button for it. Older copies of the same mod, mods that exclude each
+  other and mods whose requirements are missing are switched off instead of stopping the game; files for other loaders stay where they are. docs/MODS.md.
+- The title screen inside Minecraft names the loader next to the version.
+### Fixed
+- Mods page: no false alarms any more for MixinExtras (part of every loader), for libraries that a mod brings along inside its own file, and for files that are made for several loaders at once.
+- NeoForge for Minecraft 26.x was not found.
 
 ## 0.4.1-dev (2026-12-29)
 ### Fixed

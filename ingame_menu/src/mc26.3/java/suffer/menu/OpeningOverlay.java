@@ -20,7 +20,9 @@ public final class OpeningOverlay extends LoadingOverlay {
         if (o == null || o.getClass() != LoadingOverlay.class || !Opening.wanted()) return o;
         try {
             LoadingAccess a = (LoadingAccess) o;
-            return a.suffer$fadeIn() ? o : new OpeningOverlay(a);
+            if (a.suffer$fadeIn()) return o;
+            SufferMenu.noOtherIntro();
+            return new OpeningOverlay(a);
         } catch (Throwable t) {
             SufferMenu.failed("The opening", t);
             return o;
